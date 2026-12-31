@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import StudioCard from '../../components/StudioCard.astro';
 import allStudios from '../../data/studios.json';
+import { SITE_URL } from '../../lib/site.js';
 const studios=allStudios.filter(studio=>!studio.city||studio.city==='Ciudad de México');
 
 const allStyles=[...new Map(studios.flatMap(studio=>studio.modalities||[]).map(style=>[style.toLocaleLowerCase('es'),style])).values()].sort((a,b)=>a.localeCompare(b,'es'));
@@ -19,9 +20,9 @@ const faqs = [
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'CollectionPage', '@id': 'https://www.clasedeyoga.com.mx/cdmx#page', name: 'Clases y estudios de yoga en CDMX: precios y horarios', description: `Compara ${studios.length} estudios de yoga en CDMX por colonia, estilo, horarios y precios publicados.`, url: 'https://www.clasedeyoga.com.mx/cdmx', inLanguage: 'es-MX' },
-    { '@type': 'ItemList', name: 'Estudios de yoga en Ciudad de México', numberOfItems: studios.length, itemListElement: studios.map((studio, index) => ({ '@type': 'ListItem', position: index + 1, name: studio.name, url: `https://www.clasedeyoga.com.mx/estudios/${studio.slug}` })) },
-    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.clasedeyoga.com.mx/' }, { '@type': 'ListItem', position: 2, name: 'Yoga en CDMX', item: 'https://www.clasedeyoga.com.mx/cdmx' }] },
+    { '@type': 'CollectionPage', '@id': `${SITE_URL}/cdmx#page`, name: 'Clases y estudios de yoga en CDMX: precios y horarios', description: `Compara ${studios.length} estudios de yoga en CDMX por colonia, estilo, horarios y precios publicados.`, url: `${SITE_URL}/cdmx`, inLanguage: 'es-MX' },
+    { '@type': 'ItemList', name: 'Estudios de yoga en Ciudad de México', numberOfItems: studios.length, itemListElement: studios.map((studio, index) => ({ '@type': 'ListItem', position: index + 1, name: studio.name, url: `${SITE_URL}/estudios/${studio.slug}` })) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` }, { '@type': 'ListItem', position: 2, name: 'Yoga en CDMX', item: `${SITE_URL}/cdmx` }] },
     { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) }
   ]
 };

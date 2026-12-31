@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import StudioMap from '../../components/StudioMap.astro';
 import studios from '../../data/studios.json';
 import { studioIntroductions } from '../../data/studioIntroductions.js';
+import { SITE_URL } from '../../lib/site.js';
 export function getStaticPaths(){return studios.map(studio=>({params:{slug:studio.slug},props:{studio}}))}
 const {studio}=Astro.props;
 const city=studio.city||'Ciudad de México';
@@ -34,7 +35,8 @@ const description=studio.seoDescription || (firstSentence.length>125 ? firstSent
 const verifiedLabel=studio.verifiedAt
   ? new Intl.DateTimeFormat('es-MX',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(`${studio.verifiedAt}T00:00:00Z`))
   : '';
-const pageUrl=`https://www.clasedeyoga.com.mx/estudios/${studio.slug}`;
+const pagePath=`/estudios/${studio.slug}`;
+const pageUrl=`${SITE_URL}${pagePath}`;
 const structuredData={
   '@context':'https://schema.org',
   '@graph':[
@@ -45,15 +47,15 @@ const structuredData={
       description,
       url:pageUrl,
       address:{'@type':'PostalAddress',streetAddress:studio.address || undefined,addressLocality:city,addressRegion:state,addressCountry:'MX'},
-      image:authorizedImages.map((image)=>new URL(image.url,'https://www.clasedeyoga.com.mx').href),
+      image:authorizedImages.map((image)=>new URL(image.url,SITE_URL).href),
       sameAs:[website,instagram].filter(Boolean),
       telephone:studio.whatsapp ? `+${studio.whatsapp}` : undefined
     },
     {
       '@type':'BreadcrumbList',
       itemListElement:[
-        {'@type':'ListItem',position:1,name:'Inicio',item:'https://www.clasedeyoga.com.mx/'},
-        {'@type':'ListItem',position:2,name:`Yoga en ${cityLabel}`,item:`https://www.clasedeyoga.com.mx${cityPath}`},
+        {'@type':'ListItem',position:1,name:'Inicio',item:`${SITE_URL}/`},
+        {'@type':'ListItem',position:2,name:`Yoga en ${cityLabel}`,item:`${SITE_URL}${cityPath}`},
         {'@type':'ListItem',position:3,name:studio.name,item:pageUrl}
       ]
     }
@@ -83,10 +85,10 @@ const structuredData={
       <div class="studio-quick-facts"><a href="#ubicacion"><span>Ubicación</span><strong>{studio.zone}</strong></a><a href="#practica"><span>Tu práctica</span><strong>{studio.modalities?.[0]||'Yoga'}</strong></a><a href="#visita"><span>Planea tu visita</span><strong>Horarios y precios</strong></a></div>
       <p class="studio-action-message" role="status"></p>
     </header>
-  <section class="detail-section studio-overview studio-experience-review" aria-labelledby="studio-review-title"><h2 id="studio-review-title">Nuestra experiencia</h2>{studio.review ? <div class="studio-location-gate" data-studio-gate><p class="studio-location-content">{studio.review}</p><div class="studio-gate-cover"><a class="btn primary" href={`/registro?next=${encodeURIComponent(pageUrl)}`}>Registrarte para acceder a toda la info gratis</a></div></div> : <p class="review-pending">Aún no hemos publicado una reseña de nuestra visita a este estudio. La añadiremos cuando tengamos una experiencia propia que compartir.</p>}</section>
+  <section class="detail-section studio-overview studio-experience-review" aria-labelledby="studio-review-title"><h2 id="studio-review-title">Nuestra experiencia</h2>{studio.review ? <div class="studio-location-gate" data-studio-gate><p class="studio-location-content">{studio.review}</p><div class="studio-gate-cover"><a class="btn primary" href={`/registro?next=${encodeURIComponent(pagePath)}`}>Registrarte para acceder a toda la info gratis</a></div></div> : <p class="review-pending">Aún no hemos publicado una reseña de nuestra visita a este estudio. La añadiremos cuando tengamos una experiencia propia que compartir.</p>}</section>
   <div class="detail-grid">
     <div class="detail-main">
-      <section class="detail-section location-section" id="ubicacion"><h2>Ubicación</h2><div class="studio-location-gate" data-studio-gate><div class="studio-location-content"><p class="studio-full-address">{studio.address && studio.address!==studio.zone ? studio.address : 'Dirección completa pendiente de confirmar'}</p><StudioMap studio={studio} compact /><a class="inline-action" href={maps} target="_blank" rel="noopener" data-outbound-kind="maps">Ver ubicación en Google Maps ↗</a></div><div class="studio-gate-cover"><p>Regístrate gratis para ver la dirección y el mapa.</p><a class="btn primary" href={`/registro?next=${encodeURIComponent(pageUrl)}`}>Registrarte para acceder a toda la info gratis</a><a class="studio-signin-link" href={`/login?next=${encodeURIComponent(pageUrl)}`}>Ya tengo cuenta</a></div></div><nav class="studio-place-actions" aria-label="Enlaces y visitas al estudio">{website&&<a href={website} target="_blank" rel="noopener" data-outbound-kind="website"><span aria-hidden="true">🌐</span><span>Web</span></a>}<a href={directions} target="_blank" rel="noopener" data-outbound-kind="directions"><span aria-hidden="true">↗</span><span>Directions</span></a>{instagram&&<a href={instagram} target="_blank" rel="noopener" data-outbound-kind="instagram"><span aria-hidden="true">◎</span><span>Instagram</span></a>}<button type="button" class="studio-been-here" aria-pressed="false"><span aria-hidden="true">✓</span><span>Been here</span></button></nav></section>
+      <section class="detail-section location-section" id="ubicacion"><h2>Ubicación</h2><div class="studio-location-gate" data-studio-gate><div class="studio-location-content"><p class="studio-full-address">{studio.address && studio.address!==studio.zone ? studio.address : 'Dirección completa pendiente de confirmar'}</p><StudioMap studio={studio} compact /><a class="inline-action" href={maps} target="_blank" rel="noopener" data-outbound-kind="maps">Ver ubicación en Google Maps ↗</a></div><div class="studio-gate-cover"><p>Regístrate gratis para ver la dirección y el mapa.</p><a class="btn primary" href={`/registro?next=${encodeURIComponent(pagePath)}`}>Registrarte para acceder a toda la info gratis</a><a class="studio-signin-link" href={`/login?next=${encodeURIComponent(pagePath)}`}>Ya tengo cuenta</a></div></div><nav class="studio-place-actions" aria-label="Enlaces y visitas al estudio">{website&&<a href={website} target="_blank" rel="noopener" data-outbound-kind="website"><span aria-hidden="true">🌐</span><span>Web</span></a>}<a href={directions} target="_blank" rel="noopener" data-outbound-kind="directions"><span aria-hidden="true">↗</span><span>Directions</span></a>{instagram&&<a href={instagram} target="_blank" rel="noopener" data-outbound-kind="instagram"><span aria-hidden="true">◎</span><span>Instagram</span></a>}<button type="button" class="studio-been-here" aria-pressed="false"><span aria-hidden="true">✓</span><span>Been here</span></button></nav></section>
       <section class="detail-section" id="practica"><div class="section-label">Práctica</div><h2>Clases y estilos</h2><div class="chips">{studio.modalities?.map(m=><span class="chip">{m}</span>)}</div></section>
       <section class="detail-section studio-overview" aria-labelledby="studio-overview-title"><h2 id="studio-overview-title">Conoce el estudio</h2><p>{introduction}</p></section>
       <section class="visit-details" id="visita"><div class="section-label">Información para planear tu visita</div><h2>Horarios, precios y reservas</h2><div class="visit-facts">

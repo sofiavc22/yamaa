@@ -1,10 +1,10 @@
 ---
 import '../styles/global.css';
+import { SITE_URL } from '../lib/site.js';
 const {title='Yamaa — Encuentra dónde practicar yoga',description='Descubre estudios y clases de yoga en Ciudad de México.',structuredData,noindex=false,shareImage='/og-yamaa.png',shareImageAlt='Yamaa: encuentra dónde practicar yoga en México'}=Astro.props;
-const site='https://www.clasedeyoga.com.mx';
 const path=Astro.url.pathname==='/' ? '/' : Astro.url.pathname.replace(/\/$/,'');
-const canonical=`${site}${path}`;
-const socialImage=new URL(shareImage,site).href;
+const canonical=`${SITE_URL}${path}`;
+const socialImage=new URL(shareImage,SITE_URL).href;
 ---
 <!doctype html><html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>{title}</title>{noindex && <meta name="robots" content="noindex,nofollow"/>}<meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Yamaa"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={socialImage}/><meta property="og:image:alt" content={shareImageAlt}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={socialImage}/><meta name="twitter:image:alt" content={shareImageAlt}/>{structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}</head><body><header class="shell nav"><a class="wordmark" href="/">yamaa</a><nav class="navlinks"><a href="/cdmx">Explorar</a><a href="/#guias">Guías</a><a class="guest-only" href="/login">Iniciar sesión</a><a class="btn guest-only" href="/registro">Registrarme</a><span class="member-only member-email" hidden></span><button class="nav-logout member-only" id="logout-button" hidden>Cerrar sesión</button></nav></header><slot/><footer class="footer"><div class="shell"><div class="wordmark">yamaa</div><p>Encuentra dónde practicar yoga en México.</p><a href="/privacidad">Aviso de privacidad</a></div></footer>
 <nav class="bottom-nav" aria-label="Navegación principal">

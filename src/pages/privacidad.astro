@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE_URL } from '../lib/site.js';
 ---
 <Base title="Aviso de privacidad | Yamaa" description="Información sobre el tratamiento de datos personales en Yamaa.">
 <main class="shell privacy-page">
-  <p class="privacy-source">Última actualización: 21 de octubre de 2026.</p>
+  <p class="privacy-source">Última actualización: 31 de diciembre de 2026.</p>
   <div class="eyebrow">Yamaa · Tu privacidad</div>
   <h1>Aviso de privacidad integral</h1>
   <p class="privacy-lead">Te explicamos qué información usamos, para qué la necesitamos y cómo puedes ejercer tus derechos.</p>
-  <section><h2>1. Responsable y contacto</h2><p><strong>Sofía Valverde Cruz</strong>, responsable de Yamaa, con domicilio en <strong>Quintana Roo 67, Tultitlán, Estado de México, C.P. 54935, México</strong>, es responsable del tratamiento de tus datos personales en <strong>www.clasedeyoga.com.mx</strong>.</p><p>Para asuntos de privacidad, escribe a <a href="mailto:yiniusmx@gmail.com">yiniusmx@gmail.com</a>.</p></section>
+  <section><h2>1. Responsable y contacto</h2><p><strong>Sofía Valverde Cruz</strong>, responsable de Yamaa, con domicilio en <strong>Quintana Roo 67, Tultitlán, Estado de México, C.P. 54935, México</strong>, es responsable del tratamiento de tus datos personales en <strong>{new URL(SITE_URL).host}</strong>.</p><p>Para asuntos de privacidad, escribe a <a href="mailto:yiniusmx@gmail.com">yiniusmx@gmail.com</a>.</p></section>
   <section><h2>2. Información que tratamos</h2><ul><li><strong>Cuenta:</strong> correo electrónico, identificador de usuario y datos necesarios para autenticarte. Si usas Google, recibimos los datos básicos de perfil que autorices, como nombre, correo y fotografía. Yamaa no recibe tu contraseña de Google.</li><li><strong>Uso de Yamaa:</strong> estudios favoritos, preferencias y comunicaciones que nos envíes.</li><li><strong>Datos técnicos de operación y seguridad:</strong> identificadores de sesión y registros técnicos necesarios para la autenticación y el funcionamiento del servicio. No hay herramientas de analítica o publicidad activas.</li></ul><p>No solicitamos datos de salud ni otros datos personales sensibles para crear una cuenta o guardar favoritos. Evita incluirlos en tus mensajes.</p></section>
   <section><h2>3. Finalidades necesarias</h2><p>Utilizamos tu información para crear y administrar tu cuenta, permitir el acceso, guardar y recuperar favoritos, atender consultas, mantener la seguridad del servicio y cumplir obligaciones legales aplicables.</p></section>
   <section><h2>4. Newsletter, publicidad y analítica</h2><p>Actualmente Yamaa no tiene activos servicios de newsletter, publicidad personalizada ni herramientas de analítica. No utilizamos los datos de tu cuenta o tus favoritos para esas finalidades.</p><p>Si incorporamos estas funciones, actualizaremos este aviso para informar las herramientas, los datos y los proveedores involucrados, así como las opciones para aceptar o rechazar cada finalidad y los consentimientos que correspondan. Rechazarlas no impedirá usar las funciones básicas de tu cuenta.</p></section>

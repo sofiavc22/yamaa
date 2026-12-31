@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import {upcomingRetreats, whatsappRetreat} from '../data/retreats.js';
+import { SITE_URL } from '../lib/site.js';
 
 const title='Los mejores retiros de yoga en México 2026–2027 | Yamaa';
 const description='Explora retiros de yoga en México 2026 y 2027. Compara fechas, destinos, precios, hospedaje, alimentos y actividades en la guía de Yamaa.';
 const states=[...new Set(upcomingRetreats.map(r=>r.state))].sort((a,b)=>a.localeCompare(b,'es'));
 const formatted=(date)=>new Intl.DateTimeFormat('es-MX',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
-const structuredData={'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:'https://www.clasedeyoga.com.mx/guia-retiros-yoga-mexico',inLanguage:'es-MX'};
+const structuredData={'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:`${SITE_URL}/guia-retiros-yoga-mexico`,inLanguage:'es-MX'};
 ---
 <Base title={title} description={description} structuredData={structuredData}>
 <main class="retreats-page">

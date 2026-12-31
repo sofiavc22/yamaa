@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import StudioCard from '../components/StudioCard.astro';
 import studios from '../data/studios.json';
+import { SITE_URL } from '../lib/site.js';
 const featured=studios.filter(studio=>!studio.city||studio.city==='Ciudad de México');
 const guadalajaraStudios=studios.filter(studio=>studio.city==='Guadalajara'||studio.city==='Zapopan');
 const zones=['Roma Norte','Condesa','Polanco','Del Valle','Coyoacán','Santa Fe'];
@@ -15,8 +16,8 @@ const searchLocations=[
 const structuredData={
   '@context':'https://schema.org',
   '@graph':[
-    {'@type':'Organization','@id':'https://www.clasedeyoga.com.mx/#organization',name:'Yamaa',url:'https://www.clasedeyoga.com.mx/'},
-    {'@type':'WebSite','@id':'https://www.clasedeyoga.com.mx/#website',name:'Yamaa',url:'https://www.clasedeyoga.com.mx/',publisher:{'@id':'https://www.clasedeyoga.com.mx/#organization'},inLanguage:'es-MX'}
+    {'@type':'Organization','@id':`${SITE_URL}/#organization`,name:'Yamaa',url:`${SITE_URL}/`},
+    {'@type':'WebSite','@id':`${SITE_URL}/#website`,name:'Yamaa',url:`${SITE_URL}/`,publisher:{'@id':`${SITE_URL}/#organization`},inLanguage:'es-MX'}
   ]
 };
 ---
