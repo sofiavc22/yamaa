@@ -1,5 +1,4 @@
 ---
-import Flecha from '../components/Flecha.astro';
 import Base from '../layouts/Base.astro';
 import StudioCard from '../components/StudioCard.astro';
 import studios from '../data/studios.json';
@@ -66,7 +65,7 @@ const structuredData={'@context':'https://schema.org','@graph':[
   <section>
     <h2>Estudios con prácticas suaves</h2>
     <p>Registran yoga suave, restaurativo, terapéutico o Basic Flow. No son exclusivos para mujeres de 50: confirma el nivel de la clase con el estudio.</p>
-    {groups.map((group)=><div class="guia50-city"><div class="section-head"><h3>{group.name}</h3><a class="text-link" href={group.href}>{group.link}<Flecha /></a></div><div class="city-carousel" aria-label={`Estudios con prácticas suaves en ${group.name}`} tabindex="0">{group.items.map((studio)=><StudioCard studio={studio}/>)}</div></div>)}
+    {groups.map((group)=><div class="guia50-city"><div class="section-head"><h3>{group.name}</h3><a class="text-link" href={group.href}>{group.link}</a></div><div class="city-carousel" aria-label={`Estudios con prácticas suaves en ${group.name}`} tabindex="0">{group.items.map((studio)=><StudioCard studio={studio}/>)}</div></div>)}
   </section>
 
   <section>

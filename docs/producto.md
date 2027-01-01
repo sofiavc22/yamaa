@@ -9,6 +9,7 @@
 - **Fuentes aprobadas:** Aileron en títulos; Open Sans en textos, precios y botones. Se sirven desde el propio sitio. Texto mínimo de 14 px.
 - **Retiros:** se muestran hasta su último día, con fecha de Ciudad de México, al compilar y al abrir la página.
 - **Inicio:** se ocultaron Experiencias, Certificaciones y las tres guías sin artículo propio hasta que tengan contenido. Lo que sigue en este documento sobre esas secciones describe el estado anterior.
+- **Sin flechas ni íconos en botones y enlaces de texto (pedido de la fundadora):** solo texto. Se conservan los botones que no tienen texto, como volver o pasar fotos.
 - **Estilos:** los accesos rápidos solo ofrecen estilos con al menos un estudio en la ciudad.
 - **Ficha de estudio (aprobada por la fundadora):** íconos de Instagram, web y ubicación bajo el nombre; frase inicial; “Tipos de yoga que encontrarás en…” con todas las explicaciones visibles; planea tu visita; “Ya practiqué aquí”; otros estudios de la zona. Nombre, línea `Yoga en…`, fotos y barra de contacto no cambian.
 - **Acceso sin cuenta:** dirección, mapa, contacto, horarios y precios son públicos. La cuenta queda para favoritos. Esto sustituye el bloqueo visual descrito más abajo.
