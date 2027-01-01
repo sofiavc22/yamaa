@@ -1,7 +1,7 @@
 :root{
   /* Paleta Yamaa: verde profundo, dos grises, gris claro y blanco. */
   --ink:#364344;--brand:#364344;--muted:#6f6d66;--stone:#a69b8b;--paper:#fff;--warm:#f5f5f7;--brand-soft:#f5f5f7;--line:#a69b8b59;--r-control:6px;--r-float:16px;
-  --font-title:"Young Serif",Georgia,"Times New Roman",serif;
+  --font-title:"Aileron","Helvetica Neue",Helvetica,Arial,sans-serif;
   --font-text:"Open Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
   font-family:var(--font-text);color:var(--ink);background:var(--paper)
 }
@@ -217,9 +217,7 @@ body:has(.city-results-page)>.nav{display:none}.results-sticky{position:sticky;t
 /* Centra las letras del logo con el botón; la cola de la "y" queda por debajo. */
 .nav .logo{transform:translateY(21%)}
 
-/* Títulos: Young Serif solo tiene un peso, así que no se finge la negrita.
-   El espaciado entre letras depende del tamaño: se cierra apenas en los h1 grandes y queda natural en el resto. */
-h1,h2,h3,strong,span,p{font-synthesis-weight:none}
+/* El espaciado entre letras depende del tamaño: se cierra apenas en los h1 grandes y queda natural en el resto. */
 h1{letter-spacing:-.012em}
 /* Formas: 0 en fotos y bloques; --r-control en lo que se toca; --r-float en hojas que se abren encima;
    cápsula solo para filtros que se eligen (estilos, zonas del filtro, Estudios/Retiros). */

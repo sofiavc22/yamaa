@@ -9,8 +9,8 @@
     "fotos": "node scripts/optimizar-fotos.mjs"
   },
   "dependencies": {
+    "@fontsource/aileron": "^6.0.0",
     "@fontsource/open-sans": "^6.0.2",
-    "@fontsource/young-serif": "^6.0.2",
     "@supabase/supabase-js": "^2.0.0",
     "astro": "latest"
   }
