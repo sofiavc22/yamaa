@@ -1,5 +1,4 @@
 ---
-import Flecha from '../components/Flecha.astro';
 import Base from '../layouts/Base.astro';
 import StudioCard from '../components/StudioCard.astro';
 import studios from '../data/studios.json';
@@ -41,9 +40,9 @@ const structuredData={
     <div class="search-miss" role="status" hidden><p></p><a href="/cdmx">Ver estudios en CDMX</a><a href="/guadalajara">Ver estudios en Guadalajara</a></div>
     <nav class="practice-tabs category-tabs" aria-label="Explora Yamaa">
       {[
-        {label:'Estudios',icon:'⌂',id:'estudios'},
-        {label:'Retiros',icon:'☼',id:'retiros'}
-      ].map((category,i)=><button type="button" class:list={['practice-tab',i===0&&'active']} data-category={category.id} aria-pressed={i===0?'true':'false'}><span class="category-icon" aria-hidden="true">{category.icon}</span><span>{category.label}</span></button>)}
+        {label:'Estudios',id:'estudios'},
+        {label:'Retiros',id:'retiros'}
+      ].map((category,i)=><button type="button" class:list={['practice-tab',i===0&&'active']} data-category={category.id} aria-pressed={i===0?'true':'false'}>{category.label}</button>)}
     </nav>
     </div>
   </div>
@@ -51,7 +50,7 @@ const structuredData={
   <section class="shell section studios-first" data-studios-content>
     <div class="section-head">
       <div><h2>Estudios en CDMX</h2></div>
-      <a class="text-link" href="/cdmx">Ver todos<span class="sr-only">: clases de yoga en CDMX</span><Flecha /></a>
+      <a class="text-link" href="/cdmx">Ver todos<span class="sr-only">: clases de yoga en CDMX</span></a>
     </div>
     <div class="city-carousel" aria-label="Estudios de yoga en CDMX" tabindex="0">{featured.map(s=><StudioCard studio={s}/>)}</div>
   </section>
@@ -59,27 +58,27 @@ const structuredData={
   {guadalajaraStudios.length>0 && <section class="shell section" data-studios-content>
     <div class="section-head">
       <div><h2>Estudios en Guadalajara y Zapopan</h2></div>
-      <a class="text-link" href="/guadalajara">Ver todos<span class="sr-only">: clases de yoga en Guadalajara</span><Flecha /></a>
+      <a class="text-link" href="/guadalajara">Ver todos<span class="sr-only">: clases de yoga en Guadalajara</span></a>
     </div>
     <div class="city-carousel" aria-label="Estudios de yoga en Guadalajara y Zapopan" tabindex="0">{guadalajaraStudios.map(s=><StudioCard studio={s}/>)}</div>
   </section>}
 
   <section class="shell section retreat-home-feature" data-retreats-content hidden>
     <div class="section-head"><div><div class="kicker">Guía Yamaa · 2027</div><h2>Un viaje para volver a ti.</h2><p class="section-caption">Retiros de yoga y bienestar por todo México. Fechas, precios, hospedaje y formas de contactar directamente a los organizadores.</p></div></div>
-    <a class="btn primary" href="/guia-retiros-yoga-mexico">Explorar retiros de yoga<Flecha /></a>
+    <a class="btn primary" href="/guia-retiros-yoga-mexico">Explorar retiros de yoga</a>
   </section>
 
   <section class="shell section zones-light">
     <div class="section-head">
       <div><div class="kicker">Explora por zona</div><h2>Yoga cerca de ti</h2></div>
     </div>
-    <div class="zone-pills">{zones.map(z=><a href={({'Roma Norte':'/cdmx/roma-norte','Polanco':'/cdmx/polanco','Del Valle':'/cdmx/del-valle'}[z]) || `/cdmx?zona=${encodeURIComponent(z)}`}>{z}<Flecha /></a>)}</div>
+    <div class="zone-pills">{zones.map(z=><a href={({'Roma Norte':'/cdmx/roma-norte','Polanco':'/cdmx/polanco','Del Valle':'/cdmx/del-valle'}[z]) || `/cdmx?zona=${encodeURIComponent(z)}`}>{z}</a>)}</div>
   </section>
 
   <section id="guias" class="shell section guides">
     <h2>Guías de Yamaa</h2>
-    <a class="guide-feature" href="/guia-retiros-yoga-mexico"><h3>Los mejores retiros de yoga en México 2027</h3><p>Escápate unos días para reconectar contigo.</p><span class="btn primary">Explorar retiros<Flecha /></span></a>
-    <a class="guide-feature" href="/guia-yoga-mujeres-50-principiantes"><h3>Yoga para mujeres de 50 años que empiezan desde cero</h3><p>Qué estilo elegir, qué preguntar y dónde practicar.</p><span class="btn primary">Leer la guía<Flecha /></span></a>
+    <a class="guide-feature" href="/guia-retiros-yoga-mexico"><h3>Los mejores retiros de yoga en México 2027</h3><p>Escápate unos días para reconectar contigo.</p><span class="btn primary">Explorar retiros</span></a>
+    <a class="guide-feature" href="/guia-yoga-mujeres-50-principiantes"><h3>Yoga para mujeres de 50 años que empiezan desde cero</h3><p>Qué estilo elegir, qué preguntar y dónde practicar.</p><span class="btn primary">Leer la guía</span></a>
   </section>
 </main>
 </Base>

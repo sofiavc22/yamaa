@@ -1,5 +1,4 @@
 ---
-import Flecha from '../../components/Flecha.astro';
 import Base from '../../layouts/Base.astro';
 import StudioCard from '../../components/StudioCard.astro';
 import allStudios from '../../data/studios.json';
@@ -68,12 +67,12 @@ const structuredData = {
       </form>
     </dialog>
 
-    <section class="city-zone-links"><div class="shell"><h2>Explora estudios por zona</h2><p>Compara las opciones y modalidades registradas en cada colonia.</p><div class="zone-pills"><a href="/cdmx/roma-norte">Roma Norte <Flecha /></a><a href="/cdmx/polanco">Polanco <Flecha /></a><a href="/cdmx/del-valle">Del Valle <Flecha /></a></div></div></section>
+    <section class="city-zone-links"><div class="shell"><h2>Explora estudios por zona</h2><p>Compara las opciones y modalidades registradas en cada colonia.</p><div class="zone-pills"><a href="/cdmx/roma-norte">Roma Norte</a><a href="/cdmx/polanco">Polanco</a><a href="/cdmx/del-valle">Del Valle</a></div></div></section>
 
     <section class="city-faq">
       <div class="shell">
         <div class="eyebrow">Antes de reservar</div><h2>Preguntas sobre clases de yoga en CDMX</h2>
-        <div class="results-faq-list">{faqs.map(faq=><details><summary>{faq.question}</summary><p>{faq.answer}</p>{faq.link&&<p><a class="text-link" href={faq.link.href}>{faq.link.label}<Flecha /></a></p>}</details>)}</div>
+        <div class="results-faq-list">{faqs.map(faq=><details><summary>{faq.question}</summary><p>{faq.answer}</p>{faq.link&&<p><a class="text-link" href={faq.link.href}>{faq.link.label}</a></p>}</details>)}</div>
       </div>
     </section>
   </main>

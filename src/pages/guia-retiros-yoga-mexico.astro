@@ -1,5 +1,4 @@
 ---
-import Flecha from '../components/Flecha.astro';
 import Base from '../layouts/Base.astro';
 import {upcomingRetreats, whatsappRetreat} from '../data/retreats.js';
 import { SITE_URL } from '../lib/site.js';
@@ -16,7 +15,7 @@ const structuredData={'@context':'https://schema.org','@type':'CollectionPage',n
     <p class="kicker">GUÍA YAMAA · 2027</p>
     <h1>Un viaje para volver a ti.</h1>
     <p>Los mejores retiros de yoga en México, reunidos para que encuentres tu próxima pausa. Compara destinos, fechas y precios. Encuentra tu próxima experiencia de yoga y bienestar.</p>
-    <a class="btn primary" href="#explorar-retiros">Explorar retiros ↓</a>
+    <a class="btn primary" href="#explorar-retiros">Explorar retiros</a>
   </section>
   <section class="shell retreat-intro" hidden>
     <h2>¿Y si tu próximo viaje fuera para ti?</h2>
@@ -52,9 +51,9 @@ const structuredData={'@context':'https://schema.org','@type':'CollectionPage',n
           <aside class="retreat-card-side">
             <span>Precio por persona</span>
             <strong>{retreat.priceLabel}</strong>
-            {whatsappRetreat(retreat)&&<a href={whatsappRetreat(retreat)} target="_blank" rel="noopener noreferrer" class="retreat-action">Consultar por WhatsApp<Flecha dir="fuera" /></a>}
-            {retreat.website&&<a href={retreat.website} target="_blank" rel="noopener noreferrer" class="retreat-action">Ver retiro oficial<Flecha dir="fuera" /></a>}
-            {retreat.source&&<a href={retreat.source} target="_blank" rel="noopener noreferrer" class="retreat-secondary">Red social del organizador<Flecha dir="fuera" /></a>}
+            {whatsappRetreat(retreat)&&<a href={whatsappRetreat(retreat)} target="_blank" rel="noopener noreferrer" class="retreat-action">Consultar por WhatsApp</a>}
+            {retreat.website&&<a href={retreat.website} target="_blank" rel="noopener noreferrer" class="retreat-action">Ver retiro oficial</a>}
+            {retreat.source&&<a href={retreat.source} target="_blank" rel="noopener noreferrer" class="retreat-secondary">Red social del organizador</a>}
           </aside>
         </div>
       </article>)}
