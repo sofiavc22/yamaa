@@ -6,7 +6,9 @@
 
 - **Paleta aprobada por la fundadora:** verde `#364344`, gris `#6F6D66`, piedra `#A69B8B`, gris claro `#F5F5F7` y blanco. Vive en los tokens de `src/styles/global.css`. Piedra no se usa para texto.
 - **Logo:** vector entregado por la fundadora, en `src/components/Logo.astro`. Toma el color del texto que lo rodea; en el sitio va en verde `#364344`.
-- **Fuentes aprobadas:** Aileron en títulos; Open Sans en textos, precios y botones. Se sirven desde el propio sitio. Texto mínimo de 14 px.
+- **Formas (pedido de la fundadora):** fotos y bloques con esquina recta; 6 px en botones, campos y buscador; 16 px solo en hojas que se abren encima. La cápsula se usa solo para filtros que se eligen. Los círculos son para botones de ícono.
+- **Espaciado entre letras:** natural. Solo los h1 se cierran un poco (-.012em).
+- **Fuentes aprobadas:** Aileron en títulos; Open Sans en textos, precios y botones. La fundadora confirmó que no se cambian. Se sirven desde el propio sitio. Texto mínimo de 14 px.
 - **Retiros:** se muestran hasta su último día, con fecha de Ciudad de México, al compilar y al abrir la página.
 - **Inicio:** se ocultaron Experiencias, Certificaciones y las tres guías sin artículo propio hasta que tengan contenido. Lo que sigue en este documento sobre esas secciones describe el estado anterior.
 - **Sin flechas ni íconos en botones y enlaces de texto (pedido de la fundadora):** solo texto. Se conservan los botones que no tienen texto, como volver o pasar fotos.

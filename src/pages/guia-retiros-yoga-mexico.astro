@@ -96,27 +96,27 @@ update();
 </script>
 <style>
 .retreat-hero{padding:58px 0 30px}
-.retreat-hero h1{font-size:clamp(38px,5.3vw,64px);letter-spacing:-.02em;line-height:1.1;max-width:780px;font-weight:600;margin:14px 0 20px}
+.retreat-hero h1{font-size:clamp(38px,5.3vw,64px);line-height:1.1;max-width:780px;font-weight:600;margin:14px 0 20px}
 .retreat-hero>p:not(.kicker){font-size:17px;line-height:1.6;color:var(--muted);max-width:620px;margin:0}
 .retreat-hero .btn{display:none}
 .retreat-hero,.retreat-catalog,.retreat-advice{max-width:1140px}
 .retreat-catalog{padding:18px 0 70px}
 .retreat-heading{display:flex;justify-content:space-between;align-items:end;gap:24px}
-.retreat-heading h2{font-size:clamp(25px,3vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:10px 0 0}
+.retreat-heading h2{font-size:clamp(25px,3vw,34px);line-height:1.2;font-weight:600;margin:10px 0 0}
 .retreat-heading>p{color:var(--muted);white-space:nowrap;margin:0}
 .retreat-filters{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0 18px}
 .retreat-filters label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;min-width:200px}
-.retreat-filters select{width:100%;border:1px solid var(--stone);background:#fff;border-radius:10px;padding:12px 10px;font-size:16px;font-weight:400;text-overflow:ellipsis;color:var(--ink)}
+.retreat-filters select{width:100%;border:1px solid var(--stone);background:#fff;border-radius:var(--r-control);padding:12px 10px;font-size:16px;font-weight:400;text-overflow:ellipsis;color:var(--ink)}
 .retreat-disclaimer{max-width:850px;color:var(--muted);font-size:14px;line-height:1.6;margin:16px 0 25px}
 .retreat-card{border-top:1px solid var(--line);padding:26px 0}
 .retreat-card:last-child{border-bottom:1px solid var(--line)}
 .retreat-card-body{display:grid;grid-template-columns:minmax(190px,28%) minmax(0,1fr) 210px;gap:28px;align-items:start}
-.retreat-visual{min-height:220px;border-radius:16px;padding:20px;display:flex;flex-direction:column;background:var(--warm);color:var(--ink)}
+.retreat-visual{min-height:220px;border-radius:0;padding:20px;display:flex;flex-direction:column;background:var(--warm);color:var(--ink)}
 .visual-kicker,.visual-note{display:none}
-.visual-state{font-family:var(--font-title);font-size:clamp(25px,3vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.02em;overflow-wrap:break-word;margin-top:auto}
+.visual-state{font-family:var(--font-title);font-size:clamp(25px,3vw,36px);line-height:1.1;font-weight:600;overflow-wrap:break-word;margin-top:auto}
 .visual-location{font-size:14px;line-height:1.5;margin-top:10px;color:var(--muted);overflow-wrap:break-word}
 .retreat-place{font-size:14px;color:var(--muted);font-weight:600}
-.retreat-card h3{font-size:clamp(21px,2.3vw,27px);font-weight:600;letter-spacing:-.02em;line-height:1.25;margin:9px 0 5px}
+.retreat-card h3{font-size:clamp(21px,2.3vw,27px);font-weight:600;line-height:1.25;margin:9px 0 5px}
 .retreat-organizer{font-size:14px;color:var(--muted);margin:0 0 12px}
 .retreat-card-content>p:not(.retreat-organizer){font-size:16px;line-height:1.6;margin:8px 0}
 .retreat-details{margin-top:14px;font-size:15px;color:var(--muted)}
@@ -127,12 +127,12 @@ update();
 .retreat-card-side{display:flex;flex-direction:column;gap:12px}
 .retreat-card-side>span{font-size:14px;color:var(--muted)}
 .retreat-card-side>strong{font-size:18px;line-height:1.35;font-weight:600}
-.retreat-action{display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--brand);color:#fff;padding:12px 14px;min-height:46px;font-size:15px;font-weight:600;text-align:center}
+.retreat-action{display:flex;align-items:center;justify-content:center;border-radius:var(--r-control);background:var(--brand);color:#fff;padding:12px 14px;min-height:46px;font-size:15px;font-weight:600;text-align:center}
 .retreat-action+.retreat-action{background:#fff;color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
 .retreat-secondary{font-size:14px;text-align:center;padding:6px;text-decoration:underline;text-underline-offset:3px}
-.retreat-empty{padding:40px;text-align:center;border-radius:18px;background:var(--warm)}
+.retreat-empty{padding:40px;text-align:center;border-radius:0;background:var(--warm)}
 .retreat-advice{padding:50px 0 80px;border-top:1px solid var(--line)}
-.retreat-advice h2{font-size:clamp(27px,4vw,40px);line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:10px 0 18px}
+.retreat-advice h2{font-size:clamp(27px,4vw,40px);line-height:1.2;font-weight:600;margin:10px 0 18px}
 .retreat-advice>p:not(.kicker){max-width:750px;color:var(--muted);line-height:1.7;font-size:16px}
 @media(max-width:900px){.retreat-card-body{grid-template-columns:200px minmax(0,1fr);gap:20px}.retreat-card-side{grid-column:2}}
 @media(max-width:600px){.retreat-hero{padding:42px 0 20px}.retreat-filters{display:grid;grid-template-columns:1fr 1fr}.retreat-filters label{min-width:0}.retreat-filters label:first-child{grid-column:1/-1}.retreat-card-body{grid-template-columns:1fr;gap:16px}.retreat-visual{min-height:120px;padding:16px}.retreat-card-side{grid-column:1}}
