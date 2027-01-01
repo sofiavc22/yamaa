@@ -47,7 +47,7 @@ body:has(.favorites-page)>.nav,body:has(.favorites-page)>.footer{display:none}.f
 @media(min-width:600px){.favorites-page{padding-top:100px}.favorites-page>h1{font-size:40px}.signin-sheet{inset:0;margin:auto;width:min(520px,calc(100% - 40px));height:fit-content;max-height:90dvh;border-radius:24px;padding:44px 32px 32px}}
 
 /* Main discovery categories */
-.category-tabs{border-bottom:0;gap:10px;padding:6px 0 12px;margin-top:20px}.category-tabs .practice-tab{flex-direction:row;gap:8px;min-height:46px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:14px;box-shadow:0 2px 4px #3643440a;white-space:nowrap}.category-tabs .practice-tab.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:none}.category-tabs .practice-tab.active .category-icon{color:#fff}.category-tabs .practice-tab:hover{border-color:var(--stone)}.category-icon{font-size:23px;line-height:1;color:var(--brand)}.category-empty{min-height:260px}.category-empty p{font-size:15px;line-height:1.6;max-width:420px}
+.category-tabs{border-bottom:0;gap:10px;padding:6px 0 12px;margin-top:20px}.category-tabs .practice-tab{flex-direction:row;justify-content:center;min-height:46px;padding:10px 24px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:14px;box-shadow:0 2px 4px #3643440a;white-space:nowrap}.category-tabs .practice-tab.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:none}.category-tabs .practice-tab:hover{border-color:var(--stone)}.category-empty{min-height:260px}.category-empty p{font-size:15px;line-height:1.6;max-width:420px}
 
 /* Keep search and discovery categories in reach while scrolling. */
 .discovery-sticky{position:sticky;top:0;z-index:30;background:#fff;padding-top:10px;border-bottom:1px solid var(--line)}.discovery-sticky .wellness-search{margin-top:0}.discovery-sticky .category-tabs{margin-top:12px;padding-bottom:12px;margin-bottom:0}.explore-hero{padding-bottom:0}.studios-first{scroll-margin-top:175px}
@@ -123,8 +123,8 @@ body:has(.city-results-page)>.nav{display:none}.results-sticky{position:sticky;t
   body:has(.explore-hero) .wellness-search select{font-size:14px}
   body:has(.explore-hero) .search-submit{width:42px;height:42px}
   body:has(.explore-hero) .category-tabs{margin-top:12px;padding:4px 0 10px}
-  body:has(.explore-hero) .category-tabs .practice-tab{min-height:39px;padding:7px 13px;font-size:14px}
-  body:has(.explore-hero) .category-icon{font-size:20px}
+  body:has(.explore-hero) .category-tabs .practice-tab{min-height:44px;padding:8px 24px;font-size:14px}
+
   body:has(.explore-hero) .section[data-studios-content]{padding-top:20px;padding-bottom:20px}
   body:has(.explore-hero) .section-head{margin-bottom:18px}
   body:has(.explore-hero) .city-carousel{grid-auto-columns:46%;gap:12px}

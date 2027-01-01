@@ -41,9 +41,9 @@ const structuredData={
     <div class="search-miss" role="status" hidden><p></p><a href="/cdmx">Ver estudios en CDMX</a><a href="/guadalajara">Ver estudios en Guadalajara</a></div>
     <nav class="practice-tabs category-tabs" aria-label="Explora Yamaa">
       {[
-        {label:'Estudios',icon:'⌂',id:'estudios'},
-        {label:'Retiros',icon:'☼',id:'retiros'}
-      ].map((category,i)=><button type="button" class:list={['practice-tab',i===0&&'active']} data-category={category.id} aria-pressed={i===0?'true':'false'}><span class="category-icon" aria-hidden="true">{category.icon}</span><span>{category.label}</span></button>)}
+        {label:'Estudios',id:'estudios'},
+        {label:'Retiros',id:'retiros'}
+      ].map((category,i)=><button type="button" class:list={['practice-tab',i===0&&'active']} data-category={category.id} aria-pressed={i===0?'true':'false'}>{category.label}</button>)}
     </nav>
     </div>
   </div>
