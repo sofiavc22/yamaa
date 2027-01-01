@@ -2,6 +2,9 @@
 
 **Auditoría documental: 28 de octubre de 2026.** Los puntos siguientes provienen de leer el repositorio y de las decisiones expresas de la usuaria. Un “riesgo” no significa que el fallo ya se haya observado en producción. Compruébalo antes de abrir un incidente. No soluciona automáticamente ningún punto por el hecho de estar documentado.
 
+
+> **Actualización del 31 de diciembre de 2026:** los puntos 1, 7, 8 y 9 quedaron parcialmente superados. La dirección ya es pública, la ficha usa `mapsUrl` cuando existe, ya no incrusta un mapa y “Ya practiqué aquí” no pide cuenta, aunque sigue guardándose solo en el dispositivo.
+
 ## Prioridad alta: no inducir a error o exponer datos
 
 ### 1. Dirección y reseña “solo para registrados” no están protegidas
