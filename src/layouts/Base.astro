@@ -1,7 +1,10 @@
 ---
+import '@fontsource/aileron/600.css';
+import '@fontsource/open-sans/400.css';
+import '@fontsource/open-sans/600.css';
 import '../styles/global.css';
 import { SITE_URL } from '../lib/site.js';
-const {title='Yamaa — Encuentra dónde practicar yoga',description='Descubre estudios y clases de yoga en Ciudad de México.',structuredData,noindex=false,shareImage='/og-yamaa.png',shareImageAlt='Yamaa: encuentra dónde practicar yoga en México'}=Astro.props;
+const {title='Yamaa — Encuentra dónde practicar yoga',description='Encuentra estudios, clases y retiros de yoga en Ciudad de México, Guadalajara y Zapopan. Compara zonas, estilos y precios.',structuredData,noindex=false,shareImage='/og-yamaa.png',shareImageAlt='Yamaa: encuentra dónde practicar yoga en México'}=Astro.props;
 const path=Astro.url.pathname==='/' ? '/' : Astro.url.pathname.replace(/\/$/,'');
 const canonical=`${SITE_URL}${path}`;
 const socialImage=new URL(shareImage,SITE_URL).href;

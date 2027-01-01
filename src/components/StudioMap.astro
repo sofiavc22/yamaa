@@ -1,4 +1,5 @@
 ---
+import Flecha from './../components/Flecha.astro';
 const { studio, compact = false } = Astro.props;
 const city=studio.city||'Ciudad de México';
 const state=studio.state||'CDMX';
@@ -17,5 +18,5 @@ const embed = studio.address && studio.address!==studio.zone
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
     <div><strong>{studio.name}</strong><p>{studio.address || studio.zone}</p><span>{studio.zone}, {city}</span></div>
   </div>}
-  {!compact && <div class="studio-map-actions"><a class="btn primary" href={directions} target="_blank" rel="noopener" data-outbound-kind="directions">Cómo llegar ↗</a><a class="map-link" href={maps} target="_blank" rel="noopener" data-outbound-kind="maps">Abrir Google Maps ↗</a></div>}
+  {!compact && <div class="studio-map-actions"><a class="btn primary" href={directions} target="_blank" rel="noopener" data-outbound-kind="directions">Cómo llegar<Flecha dir="fuera" /></a><a class="map-link" href={maps} target="_blank" rel="noopener" data-outbound-kind="maps">Abrir Google Maps<Flecha dir="fuera" /></a></div>}
 </div>

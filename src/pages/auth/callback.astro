@@ -71,7 +71,7 @@ import Base from '../../layouts/Base.astro';
 
   .auth-callback-card {
     width: min(620px, 100%);
-    border: 1px solid #e5e2db;
+    border: 1px solid var(--line);
     border-radius: 28px;
     padding: clamp(32px, 6vw, 56px);
     background: #fff;
@@ -79,7 +79,7 @@ import Base from '../../layouts/Base.astro';
 
   .auth-callback-eyebrow {
     margin: 0 0 20px;
-    color: #176b70;
+    color: var(--brand);
     font-size: 14px;
     font-weight: 700;
     letter-spacing: .12em;
@@ -94,7 +94,7 @@ import Base from '../../layouts/Base.astro';
 
   .auth-callback-card > p:not(.auth-callback-eyebrow) {
     margin: 0;
-    color: #777974;
+    color: var(--muted);
     font-size: 18px;
     line-height: 1.6;
   }
@@ -104,7 +104,7 @@ import Base from '../../layouts/Base.astro';
     margin-top: 28px;
     padding: 14px 24px;
     border-radius: 999px;
-    background: #176b70;
+    background: var(--brand);
     color: #fff;
     text-decoration: none;
     font-weight: 700;
