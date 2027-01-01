@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "yamaa.vercel.app"
+        }
+      ],
+      "destination": "https://www.clasesdeyogamexico.online/:path*",
+      "permanent": true
+    }
+  ]
+}
