@@ -5,6 +5,7 @@ import { studioIntroductions } from '../../data/studioIntroductions.js';
 import { studioLeads } from '../../data/studioLeads.js';
 import { yogaStyles } from '../../data/yogaStyles.js';
 import { stylesWithStudios } from '../../lib/styles.js';
+import { studioTitle, studioDescription } from '../../lib/seo.js';
 import { lightImage } from '../../lib/images.js';
 import { SITE_URL } from '../../lib/site.js';
 export function getStaticPaths(){return studios.map(studio=>({params:{slug:studio.slug},props:{studio}}))}
@@ -25,10 +26,8 @@ const bookingTarget=studio.bookingUrl||wa||website||instagram||'#ubicacion';
 const bookingLabel='Contactar al estudio';
 const firstVisitPrice=typeof studio.firstClassPrice==='number'?new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(studio.firstClassPrice)+' MXN':null;
 const introduction=studio.summary || studioIntroductions[studio.slug];
-const titleCandidate=`${studio.name} — Yoga en ${studio.zone} | Yamaa`;
-const title=studio.seoTitle || (titleCandidate.length>65 ? `${studio.name} | Yamaa` : titleCandidate);
-const firstSentence=introduction?.match(/^.*?[.!?](?:\s|$)/)?.[0].trim() || '';
-const description=studio.seoDescription || (firstSentence.length>125 ? firstSentence : `${firstSentence} Consulta ubicación y contacto en Yamaa.`);
+const title=studio.seoTitle || studioTitle(studio,cityLabel);
+const description=studio.seoDescription || studioDescription(studio,cityLabel);
 const lead=studioLeads[studio.slug] || introduction;
 const cityStudios=studios.filter((other)=>(other.city||'Ciudad de México')===city && other.slug!==studio.slug);
 // “Yoga” a secas no dice qué tipo de práctica es, así que no se lista.

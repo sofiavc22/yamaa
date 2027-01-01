@@ -4,8 +4,8 @@ import Base from '../layouts/Base.astro';
 import {upcomingRetreats, whatsappRetreat} from '../data/retreats.js';
 import { SITE_URL } from '../lib/site.js';
 
-const title='Los mejores retiros de yoga en México 2026–2027 | Yamaa';
-const description='Explora retiros de yoga en México 2026 y 2027. Compara fechas, destinos, precios, hospedaje, alimentos y actividades en la guía de Yamaa.';
+const title='Retiros de yoga en México 2027: fechas y precios | Yamaa';
+const description='Encuentra retiros de yoga en México en 2027: Oaxaca, Jalisco, Nayarit, Morelos y más. Compara fechas, precios y qué incluye cada uno.';
 const states=[...new Set(upcomingRetreats.map(r=>r.state))].sort((a,b)=>a.localeCompare(b,'es'));
 const formatted=(date)=>new Intl.DateTimeFormat('es-MX',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
 const structuredData={'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:`${SITE_URL}/guia-retiros-yoga-mexico`,inLanguage:'es-MX'};
@@ -13,7 +13,7 @@ const structuredData={'@context':'https://schema.org','@type':'CollectionPage',n
 <Base title={title} description={description} structuredData={structuredData}>
 <main class="retreats-page">
   <section class="shell retreat-hero">
-    <p class="kicker">GUÍA YAMAA · 2026–2027</p>
+    <p class="kicker">GUÍA YAMAA · 2027</p>
     <h1>Un viaje para volver a ti.</h1>
     <p>Los mejores retiros de yoga en México, reunidos para que encuentres tu próxima pausa. Compara destinos, fechas y precios. Encuentra tu próxima experiencia de yoga y bienestar.</p>
     <a class="btn primary" href="#explorar-retiros">Explorar retiros ↓</a>

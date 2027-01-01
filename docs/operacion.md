@@ -52,3 +52,28 @@ La publicación no debe ampliar el alcance de una petición de solo diagnóstico
 ## Recuperación/rollback
 
 La rama `main` y los PR preservan historial. Si un dato incorrecto llega a producción, corrígelo en un PR específico y vuelve a verificar despliegue y URL pública. Si hay impacto amplio o urgente, considera rollback en Vercel solo con autorización y conocimiento del estado actual de producción. No uses `git reset --hard` para borrar trabajo local ni reescribas historia compartida por comodidad. Para una ficha con sede dudosa, es preferible retirar el dato incorrecto y marcar pendiente que dejar una dirección falsa.
+
+## Metatags y Search Console
+
+- Los títulos y descripciones de las fichas se generan en `src/lib/seo.js` con nombre, zona, estilos y precio. `seoTitle` y `seoDescription` en `studios.json` tienen prioridad.
+- Límites: 60 caracteres en título y 158 en descripción. No se repiten entre páginas.
+- Login, registro, favoritos, confirmación y 404 usan `noindex`. No se bloquean en `robots.txt`, porque Google debe leerlas para respetarlo.
+- Al cambiar de dominio, edita solo `src/lib/site.js`, publica y después envía el sitemap del dominio nuevo.
+
+### Una búsqueda, una página
+
+Decisión de la fundadora del 31 de diciembre de 2026: evitar la canibalización. Cada búsqueda tiene una sola página dueña. Las demás la enlazan, pero no la usan en su título ni en su encabezado principal.
+
+| Búsqueda | Página dueña |
+|---|---|
+| yoga cerca de mí, yoga en México, Yamaa | `/` |
+| clases de yoga en CDMX, yoga CDMX, precios en CDMX | `/cdmx` |
+| clases de yoga en Guadalajara | `/guadalajara` |
+| yoga en Roma Norte, Polanco, Del Valle, Americana | la página de cada zona |
+| nombre de un estudio | su ficha |
+| yoga para mujeres de 50 años, yoga para principiantes | `/guia-yoga-mujeres-50-principiantes` |
+| retiros de yoga en México | `/guia-retiros-yoga-mexico` |
+
+- Los filtros (`?zona=`, `?estilo=`) tienen como canonical la página sin filtros.
+- Antes de crear una página, revisa esta tabla. Si la búsqueda ya tiene dueña, mejora esa página.
+- Hot yoga y kundalini en CDMX no tienen página: falta sumar estudios.
