@@ -1,9 +1,10 @@
 ---
-import Flecha from '../../components/Flecha.astro';
 import Base from '../../layouts/Base.astro';
-import StudioMap from '../../components/StudioMap.astro';
 import studios from '../../data/studios.json';
 import { studioIntroductions } from '../../data/studioIntroductions.js';
+import { studioLeads } from '../../data/studioLeads.js';
+import { yogaStyles } from '../../data/yogaStyles.js';
+import { stylesWithStudios } from '../../lib/styles.js';
 import { lightImage } from '../../lib/images.js';
 import { SITE_URL } from '../../lib/site.js';
 export function getStaticPaths(){return studios.map(studio=>({params:{slug:studio.slug},props:{studio}}))}
@@ -14,8 +15,7 @@ const cityPath=studio.cityPath||'/cdmx';
 const cityLabel=city==='Ciudad de México'?'CDMX':city;
 const wa=studio.whatsapp?`https://wa.me/${studio.whatsapp}?text=${encodeURIComponent('Hola, encontré tu estudio en Yamaa ¿Me pueden compartir más información?')}`:'';
 const mapsQuery=encodeURIComponent([studio.name,studio.address,studio.zone,city,state].filter(Boolean).join(', '));
-const maps=`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
-const directions=`https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
+const maps=studio.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 const website=studio.website || (studio.instagram && !studio.instagram.includes('instagram.com') ? studio.instagram : '');
 const instagram=studio.instagram?.includes('instagram.com') ? studio.instagram : '';
 const authorizedImages=(studio.images || []).filter((image)=>image.authorized && image.url);
@@ -24,19 +24,29 @@ const gallery=cover?[cover,...authorizedImages.filter((image)=>image!==cover)]:[
 const bookingTarget=studio.bookingUrl||wa||website||instagram||'#ubicacion';
 const bookingLabel='Contactar al estudio';
 const firstVisitPrice=typeof studio.firstClassPrice==='number'?new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(studio.firstClassPrice)+' MXN':null;
-const pricingDetails=firstVisitPrice
-  ? `Tu primera vez por ${firstVisitPrice}. ${studio.pricingSummary || 'Confirma la tarifa vigente y las condiciones directamente con el estudio.'}`
-  : studio.firstClassDonation
-    ? 'La primera visita es por donativo. Confirma el monto sugerido y las condiciones directamente con el estudio.'
-    : studio.pricingSummary || 'Pregunta por la clase de prueba, clases individuales y paquetes disponibles.';
 const introduction=studio.summary || studioIntroductions[studio.slug];
 const titleCandidate=`${studio.name} — Yoga en ${studio.zone} | Yamaa`;
 const title=studio.seoTitle || (titleCandidate.length>65 ? `${studio.name} | Yamaa` : titleCandidate);
 const firstSentence=introduction?.match(/^.*?[.!?](?:\s|$)/)?.[0].trim() || '';
 const description=studio.seoDescription || (firstSentence.length>125 ? firstSentence : `${firstSentence} Consulta ubicación y contacto en Yamaa.`);
-const verifiedLabel=studio.verifiedAt
-  ? new Intl.DateTimeFormat('es-MX',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(`${studio.verifiedAt}T00:00:00Z`))
-  : '';
+const lead=studioLeads[studio.slug] || introduction;
+const cityStudios=studios.filter((other)=>(other.city||'Ciudad de México')===city && other.slug!==studio.slug);
+// “Yoga” a secas no dice qué tipo de práctica es, así que no se lista.
+const styles=(studio.modalities||[]).filter((style)=>style!=='Yoga').map((style)=>({
+  name:style,
+  text:yogaStyles[style],
+  short:style.length<=8,
+  href:stylesWithStudios([style],cityStudios).length ? `${cityPath}?estilo=${encodeURIComponent(style)}` : null
+}));
+const coverOf=(other)=>{const images=(other.images||[]).filter((image)=>image.authorized&&image.url);return images.find((image)=>image.kind==='cover')||images[0];};
+const sameZone=cityStudios.filter((other)=>other.zone===studio.zone);
+const nearby=(sameZone.length ? sameZone : cityStudios).slice().sort((a,b)=>Number(!!coverOf(b))-Number(!!coverOf(a))).slice(0,6);
+const nearbyTitle=sameZone.length ? `También en ${studio.zone}` : `Más estudios en ${cityLabel}`;
+const planLinks=[
+  studio.scheduleUrl && {label:'Ver horarios',href:studio.scheduleUrl,kind:'schedule'},
+  studio.pricingUrl && {label:'Ver precios y paquetes',href:studio.pricingUrl,kind:'pricing'},
+  !studio.scheduleUrl && !studio.pricingUrl && website && {label:'Ir al sitio del estudio',href:website,kind:'website'}
+].filter(Boolean);
 const pagePath=`/estudios/${studio.slug}`;
 const pageUrl=`${SITE_URL}${pagePath}`;
 const structuredData={
@@ -66,7 +76,7 @@ const structuredData={
 ---
 <Base title={title} description={description} structuredData={structuredData} shareImage={cover?.url} shareImageAlt={cover ? cover.alt || `Fotografía de ${studio.name}` : undefined}>
 <main class="studio-experience" data-studio-title={studio.name} data-share-url={pageUrl}>
-  <section class="studio-visual" aria-label={`Fotografías de ${studio.name}`}>
+  <section class:list={["studio-visual",!gallery.length&&"is-empty"]} aria-label={gallery.length?`Fotografías de ${studio.name}`:undefined}>
     <div class="studio-overlay-nav">
       <a class="round-action" href={cityPath} aria-label="Volver a los estudios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
       <div class="studio-overlay-actions">
@@ -75,7 +85,7 @@ const structuredData={
       </div>
     </div>
     <div class="studio-photo-track" tabindex="0" aria-label="Galería de fotos, desliza para ver más">
-      {gallery.length ? gallery.map((image,index)=><img {...lightImage(image.url)} sizes="(min-width:1180px) 1180px, 100vw" alt={image.alt||`${studio.name}, fotografía ${index+1}`} loading={index===0?'eager':'lazy'}/>) : <div class="studio-gallery-empty"><span class="wordmark">yamaa</span><p>Fotografías próximamente</p></div>}
+      {gallery.length ? gallery.map((image,index)=><img {...lightImage(image.url)} sizes="(min-width:1180px) 1180px, 100vw" alt={image.alt||`${studio.name}, fotografía ${index+1}`} loading={index===0?'eager':'lazy'}/>) : <div class="studio-gallery-empty"><span aria-hidden="true">{studio.name}</span></div>}
     </div>
     {gallery.length>1 && <><button class="gallery-step gallery-prev" type="button" aria-label="Foto anterior">‹</button><button class="gallery-step gallery-next" type="button" aria-label="Siguiente foto">›</button></>}
     {gallery.length>0 && <span class="gallery-counter" aria-live="polite"><span id="gallery-current">1</span> / {gallery.length}</span>}
@@ -84,25 +94,43 @@ const structuredData={
     <header class="studio-summary">
       <h1>{studio.name}</h1>
       <p>Yoga en {studio.zone}, {city}</p>
-      <div class="studio-quick-facts"><a href="#ubicacion"><span>Ubicación</span><strong>{studio.zone}</strong></a><a href="#practica"><span>Tu práctica</span><strong>{studio.modalities?.[0]||'Yoga'}</strong></a><a href="#visita"><span>Planea tu visita</span><strong>Horarios y precios</strong></a></div>
+      <nav class="ficha-links" aria-label={`Enlaces de ${studio.name}`}>
+        {instagram && <a href={instagram} target="_blank" rel="noopener" data-outbound-kind="instagram"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4v.01"/></svg></span>Instagram</a>}
+        {website && <a href={website} target="_blank" rel="noopener" data-outbound-kind="website"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17c-5-5-5-12 0-17"/></svg></span>Web</a>}
+        <a href={maps} target="_blank" rel="noopener" data-outbound-kind="maps"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.3c0 5-7 10.7-7 10.7S5 15.300 5 10.300a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10.2" r="2.6"/></svg></span>Ubicación</a>
+      </nav>
       <p class="studio-action-message" role="status"></p>
     </header>
-  <section class="detail-section studio-overview studio-experience-review" aria-labelledby="studio-review-title"><h2 id="studio-review-title">Nuestra experiencia</h2>{studio.review ? <div class="studio-location-gate" data-studio-gate><p class="studio-location-content">{studio.review}</p><div class="studio-gate-cover"><a class="btn primary" href={`/registro?next=${encodeURIComponent(pagePath)}`}>Registrarte para acceder a toda la info gratis</a></div></div> : <p class="review-pending">Aún no hemos publicado una reseña de nuestra visita a este estudio. La añadiremos cuando tengamos una experiencia propia que compartir.</p>}</section>
-  <div class="detail-grid">
-    <div class="detail-main">
-      <section class="detail-section location-section" id="ubicacion"><h2>Ubicación</h2><div class="studio-location-gate" data-studio-gate><div class="studio-location-content"><p class="studio-full-address">{studio.address && studio.address!==studio.zone ? studio.address : 'Dirección completa pendiente de confirmar'}</p><StudioMap studio={studio} compact /><a class="inline-action" href={maps} target="_blank" rel="noopener" data-outbound-kind="maps">Ver ubicación en Google Maps<Flecha dir="fuera" /></a></div><div class="studio-gate-cover"><p>Regístrate gratis para ver la dirección y el mapa.</p><a class="btn primary" href={`/registro?next=${encodeURIComponent(pagePath)}`}>Registrarte para acceder a toda la info gratis</a><a class="studio-signin-link" href={`/login?next=${encodeURIComponent(pagePath)}`}>Ya tengo cuenta</a></div></div><nav class="studio-place-actions" aria-label="Enlaces y visitas al estudio">{website&&<a href={website} target="_blank" rel="noopener" data-outbound-kind="website"><span aria-hidden="true">🌐</span><span>Web</span></a>}<a href={directions} target="_blank" rel="noopener" data-outbound-kind="directions"><span aria-hidden="true"><Flecha dir="fuera" /></span><span>Directions</span></a>{instagram&&<a href={instagram} target="_blank" rel="noopener" data-outbound-kind="instagram"><span aria-hidden="true">◎</span><span>Instagram</span></a>}<button type="button" class="studio-been-here" aria-pressed="false"><span aria-hidden="true">✓</span><span>Been here</span></button></nav></section>
-      <section class="detail-section" id="practica"><div class="section-label">Práctica</div><h2>Clases y estilos</h2><div class="chips">{studio.modalities?.map(m=><span class="chip">{m}</span>)}</div></section>
-      <section class="detail-section studio-overview" aria-labelledby="studio-overview-title"><h2 id="studio-overview-title">Conoce el estudio</h2><p>{introduction}</p></section>
-      <section class="visit-details" id="visita"><div class="section-label">Información para planear tu visita</div><h2>Horarios, precios y reservas</h2><div class="visit-facts">
-        <div class="visit-fact"><h3>Horarios</h3><p>{studio.scheduleSummary || 'Consulta los horarios vigentes directamente con el estudio.'}</p>{studio.scheduleUrl && <a class="inline-action" href={studio.scheduleUrl} target="_blank" rel="noopener" data-outbound-kind="schedule">Ver horarios oficiales<Flecha dir="fuera" /></a>}</div>
-        <div class="visit-fact"><h3>Precios</h3><p>{pricingDetails}</p>{studio.pricingUrl && <a class="inline-action" href={studio.pricingUrl} target="_blank" rel="noopener" data-outbound-kind="pricing">Consultar precios oficiales<Flecha dir="fuera" /></a>}</div>
-        {studio.beginnerNote && <div class="visit-fact"><h3>Para principiantes</h3><p>{studio.beginnerNote}</p></div>}
-      </div></section>
-    </div>
-    <aside class="detail-aside">
-      {wa && <div class="contact-card"><div class="section-label">Contacto</div><h3>¿Quieres practicar aquí?</h3><p>Pregunta directamente al estudio por clases, disponibilidad y reservas.</p><a class="btn primary full" href={wa} target="_blank" rel="noopener" data-outbound-kind="whatsapp">Contactar al estudio</a></div>}
-    </aside>
-  </div>
+
+    <p class="ficha-lead">{lead}</p>
+
+    {studio.review && <section class="ficha-section"><h2>Nuestra experiencia</h2><p class="ficha-review">{studio.review}</p></section>}
+
+    {styles.length>0 && <section class="ficha-section" id="practica">
+      <h2>{styles.length===1?'Tipo':'Tipos'} de yoga que encontrarás en {studio.name}</h2>
+      <ul class="style-mosaic">{styles.map((style)=>{const Tag=style.href?'a':'div';return <li class:list={[style.short&&'is-short']}><Tag href={style.href||undefined} aria-label={style.href?`${style.name}. ${style.text||''} Ver más estudios con ${style.name} en ${cityLabel}`:undefined}><strong>{style.name}</strong>{style.text && <span>{style.text}</span>}</Tag></li>;})}</ul>
+    </section>}
+
+    {gallery.length>1 && <img class="ficha-photo" {...lightImage(gallery[1].url)} sizes="(min-width:900px) 860px, 100vw" alt={gallery[1].alt||`Práctica en ${studio.name}`} loading="lazy"/>}
+
+    <section class="ficha-section" id="visita">
+      <h2>Planea tu visita</h2>
+      <p>{studio.scheduleSummary || 'Consulta las clases y los lugares disponibles directamente con el estudio.'}</p>
+      {studio.beginnerNote && <p>{studio.beginnerNote}</p>}
+      <p id="ubicacion"><a class="ficha-address" href={maps} target="_blank" rel="noopener" data-outbound-kind="maps">{studio.address}</a></p>
+      {planLinks.length>0 && <div class="ficha-actions">{planLinks.map((link)=><a class="btn" href={link.href} target="_blank" rel="noopener" data-outbound-kind={link.kind}>{link.label}</a>)}</div>}
+    </section>
+
+    <section class="ficha-diary">
+      <h2>¿Ya practicaste aquí?</h2>
+      <p id="diary-note">Guárdalo y empieza tu diario de yoga.</p>
+      <button type="button" class="btn studio-been-here" aria-pressed="false" aria-describedby="diary-note">Ya practiqué aquí</button>
+    </section>
+
+    {nearby.length>0 && <section class="ficha-section">
+      <h2>{nearbyTitle}</h2>
+      <div class="nearby-row">{nearby.map((other)=>{const photo=coverOf(other);return <a href={`/estudios/${other.slug}`}>{photo?<img {...lightImage(photo.url)} sizes="210px" alt="" loading="lazy"/>:<span class="nearby-empty" aria-hidden="true">{other.name.split(' ').slice(0,2).map((word)=>word[0]).join('')}</span>}<strong>{other.name}</strong></a>;})}</div>
+    </section>}
   </div>
   <aside class="studio-booking-bar" aria-label="Contactar y reservar">
     <div class="studio-booking-inner"><div class="studio-booking-copy"><strong>{studio.firstClassDonation?'Donativo':firstVisitPrice||'Consulta la tarifa'}</strong><span>Tu primera visita</span></div><a class="btn primary" href={bookingTarget} target={bookingTarget.startsWith('#')?undefined:'_blank'} rel={bookingTarget.startsWith('#')?undefined:'noopener'} data-outbound-kind={studio.bookingUrl?'booking':'contact'}>{bookingLabel}</a></div>
@@ -135,20 +163,16 @@ let isFavorite=false;
 let supabase;
 const paintFavorite=()=>{if(!fav)return;fav.setAttribute('aria-pressed',String(isFavorite));fav.setAttribute('aria-label',isFavorite?'Quitar estudio de favoritos':'Guardar estudio');};
 const loadFavorite=async()=>{if(!currentUser||!slug||!supabase)return;const {data,error}=await supabase.from('favorites').select('studio_slug').eq('user_id',currentUser.id).eq('studio_slug',slug).maybeSingle();if(!error){isFavorite=!!data;paintFavorite();}};
-const accessLinks=[...document.querySelectorAll<HTMLAnchorElement>('[data-outbound-kind]')];
 const loginTarget='/login?next='+encodeURIComponent(window.location.pathname);
-const originalLinks=accessLinks.map(link=>({link,href:link.getAttribute('href')||'',target:link.getAttribute('target')}));
-const updateAccess=()=>originalLinks.forEach(({link,href,target})=>{
- link.href=currentUser?href:loginTarget;
- if(currentUser&&target)link.setAttribute('target',target);else link.removeAttribute('target');
- if(!currentUser)link.setAttribute('aria-label',link.textContent?.trim()+' · Inicia sesión o crea una cuenta');else link.removeAttribute('aria-label');
-});
-const updateGates=()=>document.querySelectorAll<HTMLElement>('[data-studio-gate]').forEach(gate=>gate.classList.toggle('is-unlocked',!!currentUser));
 const beenHere=document.querySelector<HTMLButtonElement>('.studio-been-here');
-const updateBeenHere=()=>{if(!beenHere||!slug)return;const visited=!!currentUser&&localStorage.getItem(`yamaa-visited:${currentUser.id}:${slug}`)==='1';beenHere.setAttribute('aria-pressed',String(visited));beenHere.querySelector('span:last-child')!.textContent=visited?'Ya fui':'Been here';};
-beenHere?.addEventListener('click',async()=>{await authReady;if(!currentUser||!slug){window.location.href=loginTarget;return;}const key=`yamaa-visited:${currentUser.id}:${slug}`;localStorage.setItem(key,localStorage.getItem(key)==='1'?'0':'1');updateBeenHere();});
-updateAccess();
-const applyAuth=async(session)=>{currentUser=session?.user||null;updateAccess();updateGates();updateBeenHere();if(currentUser)await loadFavorite();else{isFavorite=false;paintFavorite();}};
+// La marca vive en este dispositivo y no necesita cuenta. Se respeta la que se guardó antes por usuaria.
+const diaryNote=document.querySelector('#diary-note');
+const diaryKey=`yamaa-visited:${slug}`;
+const hasVisited=()=>{try{const own=localStorage.getItem(diaryKey);return own!==null?own==='1':!!currentUser&&localStorage.getItem(`yamaa-visited:${currentUser.id}:${slug}`)==='1';}catch{return false;}};
+const updateBeenHere=()=>{if(!beenHere||!slug)return;const visited=hasVisited();beenHere.setAttribute('aria-pressed',String(visited));beenHere.textContent=visited?'Guardado en tu diario':'Ya practiqué aquí';if(diaryNote)diaryNote.textContent=visited?'Por ahora se guarda solo en este dispositivo. Toca de nuevo para quitarlo.':'Guárdalo y empieza tu diario de yoga.';};
+beenHere?.addEventListener('click',()=>{try{localStorage.setItem(diaryKey,hasVisited()?'0':'1');updateBeenHere();}catch{if(diaryNote)diaryNote.textContent='Tu navegador no permitió guardarlo.';}});
+updateBeenHere();
+const applyAuth=async(session)=>{currentUser=session?.user||null;updateBeenHere();if(currentUser)await loadFavorite();else{isFavorite=false;paintFavorite();}};
 const authReady=(async()=>{if(!import.meta.env.PUBLIC_SUPABASE_URL||!import.meta.env.PUBLIC_SUPABASE_ANON_KEY)return;supabase=(await import('../../lib/supabase.js')).supabase;const {data}=await supabase.auth.getSession();await applyAuth(data.session);supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>{applyAuth(session).catch(()=>{});},0);});})().catch(()=>{});
 fav?.addEventListener('click',async()=>{fav.disabled=true;try{await authReady;if(!currentUser||!supabase){window.location.href=loginTarget;return;}const {error}=isFavorite?await supabase.from('favorites').delete().eq('user_id',currentUser.id).eq('studio_slug',slug):await supabase.from('favorites').insert({user_id:currentUser.id,studio_slug:slug});if(error)throw error;isFavorite=!isFavorite;paintFavorite();notify(isFavorite?'Estudio guardado en favoritos.':'Estudio eliminado de favoritos.');}catch{notify('No pudimos actualizar tus favoritos. Intenta de nuevo.');}finally{fav.disabled=false;}});
 document.querySelectorAll('[data-outbound-kind]').forEach((link)=>link.addEventListener('click',()=>{
