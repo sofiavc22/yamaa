@@ -17,7 +17,7 @@ const zoneOrder = ['Roma Norte', 'Condesa', 'San Miguel Chapultepec', 'Polanco',
 const faqs = [
   { question: '¿Cuánto cuesta una clase de yoga en CDMX?', answer: 'El precio depende del estudio, la modalidad y el tipo de paquete. En cada ficha mostramos la información pública disponible o un enlace a la tarifa oficial para que confirmes el precio vigente antes de reservar.' },
   { question: '¿Cómo encuentro horarios disponibles?', answer: 'Abre la ficha del estudio que te interesa. Cuando el estudio publica su calendario, encontrarás un enlace directo a sus horarios o sistema oficial de reservas.' },
-  { question: '¿Hay clases para principiantes?', answer: 'Sí. Revisa las modalidades y la nota para principiantes de cada ficha. Si el nivel no está indicado, confirma directamente con el estudio antes de asistir.' },
+  { question: '¿Hay clases para principiantes?', answer: 'Sí. Revisa las modalidades y la nota para principiantes de cada ficha. Si el nivel no está indicado, confirma directamente con el estudio antes de asistir.', link: { href: '/guia-yoga-mujeres-50-principiantes', label: 'Guía de yoga para mujeres de 50 que empiezan' } },
   { question: '¿Qué zona tiene más opciones?', answer: `En este directorio, Polanco, Roma Norte, Del Valle y Condesa concentran la mayor cantidad de fichas. En total puedes comparar ${studios.length} estudios en ${zoneOrder.length} zonas de CDMX.` }
 ];
 
@@ -45,7 +45,7 @@ const structuredData = {
       </nav>
     </header>
     <section class="shell results-content" aria-labelledby="city-results-title">
-      <h1 id="city-results-title">{studios.length} estudios de yoga en CDMX</h1>
+      <h1 id="city-results-title">Clases de yoga en CDMX: {studios.length} estudios</h1>
       <div class="results-count sr-only" role="status" aria-live="polite"></div>
       <div class="results-empty" hidden><h2>No encontramos estudios con esos filtros</h2><p>Prueba con otra zona o estilo para encontrar tu próxima práctica.</p><a class="btn" href="/cdmx">Quitar filtros</a></div>
       <div class="grid results-grid">{studios.map(studio=><StudioCard studio={studio} listing={true}/>)}</div>
@@ -73,7 +73,7 @@ const structuredData = {
     <section class="city-faq">
       <div class="shell">
         <div class="eyebrow">Antes de reservar</div><h2>Preguntas sobre clases de yoga en CDMX</h2>
-        <div class="results-faq-list">{faqs.map(faq=><details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+        <div class="results-faq-list">{faqs.map(faq=><details><summary>{faq.question}</summary><p>{faq.answer}</p>{faq.link&&<p><a class="text-link" href={faq.link.href}>{faq.link.label}<Flecha /></a></p>}</details>)}</div>
       </div>
     </section>
   </main>
@@ -94,7 +94,8 @@ const count=visibleCards.length;
 visibleCards.slice(0,3).forEach(card=>{const image=card.querySelector<HTMLImageElement>('img');if(image){image.loading='eager';image.fetchPriority='high';}});
 const zone=params.get('zona')||'',style=params.get('estilo')||'',query=params.get('q')||'';
 const summary=`${count} ${count===1?'estudio de yoga':'estudios de yoga'} ${zone?'en '+zone:'en CDMX'}`;
-const title=document.querySelector('#city-results-title');if(title)title.textContent=summary;
+const filtered=['zona','estilo','q','min','max','donativo'].some(key=>params.has(key));
+const title=document.querySelector('#city-results-title');if(title)title.textContent=filtered?summary:`Clases de yoga en CDMX: ${count} estudios`;
 const status=document.querySelector('.results-count');if(status)status.textContent=summary;
 document.querySelector('.results-empty')?.toggleAttribute('hidden',count>0);
 const caption=document.querySelector('#results-search-caption');if(caption)caption.textContent=[zone||'Todas las zonas',style||'Todos los estilos',query,params.has('min')||params.has('max')?'$'+(params.get('min')||150)+'–$'+(params.get('max')||420):'',params.has('donativo')?'Donativo':''].filter(Boolean).join(' · ');

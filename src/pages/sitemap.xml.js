@@ -9,6 +9,7 @@ export function GET() {
     { loc: `${SITE_URL}/cdmx` },
     { loc: `${SITE_URL}/guadalajara` },
     { loc: `${SITE_URL}/guia-retiros-yoga-mexico` },
+    { loc: `${SITE_URL}/guia-yoga-mujeres-50-principiantes` },
     { loc: `${SITE_URL}/cdmx/roma-norte` },
     { loc: `${SITE_URL}/cdmx/polanco` },
     { loc: `${SITE_URL}/cdmx/del-valle` },

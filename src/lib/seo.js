@@ -5,13 +5,14 @@ export const listOf=(items)=>new Intl.ListFormat('es',{type:'conjunction'}).form
 export const pesos=(value)=>`$${value.toLocaleString('es-MX')} MXN`;
 const TITLE=60, DESCRIPTION=158;
 
+// El título de una ficha empieza por el nombre del estudio. No usa “yoga en [zona]”: esa búsqueda es de la página de zona.
 export const studioTitle=(studio,city)=>{
   const named=(place)=>studio.name.toLowerCase().includes(place.toLowerCase());
+  const detail=typeof studio.firstClassPrice==='number'?'clases y precio':'clases y contacto';
   const options=[
-    !named(studio.zone)&&!named(city)&&`${studio.name}: yoga en ${studio.zone}, ${city} | Yamaa`,
-    !named(studio.zone)&&`${studio.name}: yoga en ${studio.zone} | Yamaa`,
-    !named(city)&&`${studio.name}: yoga en ${city} | Yamaa`,
-    `${studio.name}: clases y precios | Yamaa`,
+    !named(studio.zone)&&`${studio.name}, ${studio.zone}: ${detail} | Yamaa`,
+    !named(city)&&`${studio.name}, ${city}: ${detail} | Yamaa`,
+    `${studio.name}: ${detail} | Yamaa`,
     `${studio.name} | Yamaa`
   ].filter(Boolean);
   return options.find((title)=>title.length<=TITLE)||options.at(-1);
@@ -25,7 +26,7 @@ export const studioDescription=(studio,city)=>{
   const price=studio.firstClassDonation?'Primera visita por donativo.':typeof studio.firstClassPrice==='number'?`Tu primera vez por ${pesos(studio.firstClassPrice)}.`:'';
   const photos=(studio.images||[]).some((image)=>image.authorized);
   const endings=[
-    photos&&known.length?'Ve fotos, tipos de yoga y otros estudios cerca de ti.':photos?'Ve fotos y otros estudios cerca de ti.':'Conoce su zona, cómo contactarlo y otros estudios cerca de ti.',
+    photos&&known.length?'Ve fotos, tipos de yoga y otros estudios de la zona.':photos?'Ve fotos y otros estudios de la zona.':'Conoce su zona, cómo contactarlo y otros estudios de la zona.',
     photos?'Ve fotos y planea tu visita.':'Planea tu visita.'
   ];
   const base=[start,price].filter(Boolean).join(' ');

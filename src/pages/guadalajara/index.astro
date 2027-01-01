@@ -17,7 +17,7 @@ const zoneOrder = [...new Set(studios.map(studio=>studio.zone).filter(Boolean))]
 const faqs = [
   { question: '¿Cuánto cuesta una clase de yoga en Guadalajara?', answer: 'El precio depende del estudio y la modalidad. En cada ficha mostramos el precio público disponible o un enlace a la tarifa oficial para que confirmes el costo vigente antes de reservar.' },
   { question: '¿Cómo encuentro horarios disponibles?', answer: 'Abre la ficha del estudio que te interesa. Cuando el estudio publica su calendario, encontrarás un enlace directo a sus horarios o sistema oficial de reservas.' },
-  { question: '¿Hay clases para principiantes?', answer: 'Sí. Revisa las modalidades y la nota para principiantes de cada ficha. Si el nivel no está indicado, confirma directamente con el estudio antes de asistir.' },
+  { question: '¿Hay clases para principiantes?', answer: 'Sí. Revisa las modalidades y la nota para principiantes de cada ficha. Si el nivel no está indicado, confirma directamente con el estudio antes de asistir.', link: { href: '/guia-yoga-mujeres-50-principiantes', label: 'Guía de yoga para mujeres de 50 que empiezan' } },
   { question: '¿Dónde puedo encontrar estudios?', answer: `Puedes explorar ${studios.length} estudios en Guadalajara y Zapopan y filtrar las opciones por zona y estilo.` }
 ];
 
@@ -45,7 +45,7 @@ const structuredData = {
       </nav>
     </header>
     <section class="shell results-content" aria-labelledby="city-results-title">
-      <h1 id="city-results-title">{studios.length} estudios de yoga en Guadalajara y Zapopan</h1>
+      <h1 id="city-results-title">Clases de yoga en Guadalajara y Zapopan: {studios.length} estudios</h1>
       <div class="results-count sr-only" role="status" aria-live="polite"></div>
       <div class="results-empty" hidden><h2>No encontramos estudios con esos filtros</h2><p>Prueba con otra zona o estilo para encontrar tu próxima práctica.</p><a class="btn" href="/guadalajara">Quitar filtros</a></div>
       <div class="grid results-grid">{studios.map(studio=><StudioCard studio={studio} listing={true}/>)}</div>
@@ -72,7 +72,7 @@ const structuredData = {
     <section class="city-faq">
       <div class="shell">
         <div class="eyebrow">Antes de reservar</div><h2>Preguntas sobre clases de yoga en Guadalajara y Zapopan</h2>
-        <div class="results-faq-list">{faqs.map(faq=><details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+        <div class="results-faq-list">{faqs.map(faq=><details><summary>{faq.question}</summary><p>{faq.answer}</p>{faq.link&&<p><a class="text-link" href={faq.link.href}>{faq.link.label}<Flecha /></a></p>}</details>)}</div>
       </div>
     </section>
   </main>
@@ -93,7 +93,8 @@ const count=visibleCards.length;
 visibleCards.slice(0,3).forEach(card=>{const image=card.querySelector<HTMLImageElement>('img');if(image){image.loading='eager';image.fetchPriority='high';}});
 const zone=params.get('zona')||'',style=params.get('estilo')||'',query=params.get('q')||'';
 const summary=`${count} ${count===1?'estudio de yoga':'estudios de yoga'} ${zone?'en '+zone:'en Guadalajara y Zapopan'}`;
-const title=document.querySelector('#city-results-title');if(title)title.textContent=summary;
+const filtered=['zona','estilo','q','min','max','donativo'].some(key=>params.has(key));
+const title=document.querySelector('#city-results-title');if(title)title.textContent=filtered?summary:`Clases de yoga en Guadalajara y Zapopan: ${count} estudios`;
 const status=document.querySelector('.results-count');if(status)status.textContent=summary;
 document.querySelector('.results-empty')?.toggleAttribute('hidden',count>0);
 const caption=document.querySelector('#results-search-caption');if(caption)caption.textContent=[zone||'Todas las zonas',style||'Todos los estilos',query,params.has('min')||params.has('max')?'$'+(params.get('min')||90)+'–$'+(params.get('max')||310):''].filter(Boolean).join(' · ');
