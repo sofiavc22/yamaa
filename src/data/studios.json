@@ -281,7 +281,7 @@
     "firstClassPrice": 150
   },
   {
-    "name": "THE MAT MX",
+    "name": "The Mat MX",
     "slug": "the-mat-mx",
     "zone": "Roma Norte",
     "type": "Hot yoga / Pilates",
@@ -293,26 +293,26 @@
     "instagram": "https://www.instagram.com/thematmx/",
     "website": "https://www.thematmx.com/",
     "scheduleUrl": "https://www.thematmx.com/schedule",
-    "scheduleSummary": "Consulta las próximas clases y los lugares disponibles en el calendario oficial de THE MAT MX; los horarios pueden cambiar.",
+    "scheduleSummary": "Consulta las próximas clases y los lugares disponibles en el calendario oficial de The Mat MX; los horarios pueden cambiar.",
     "whatsapp": "525537589176",
     "images": [
       {
         "url": "/images/studios/the-mat-mx/cover.jpg",
         "kind": "cover",
         "authorized": true,
-        "alt": "Interior de THE MAT MX con iluminación cálida, espejos y cuencos"
+        "alt": "Interior de The Mat MX con iluminación cálida, espejos y cuencos"
       },
       {
         "url": "/images/studios/the-mat-mx/room.jpg",
         "kind": "gallery",
         "authorized": true,
-        "alt": "Sala de THE MAT MX preparada con tapetes e iluminación tenue"
+        "alt": "Sala de The Mat MX preparada con tapetes e iluminación tenue"
       },
       {
         "url": "/images/studios/the-mat-mx/entrance.jpg",
         "kind": "gallery",
         "authorized": true,
-        "alt": "Entrada de THE MAT MX y recepción del estudio"
+        "alt": "Entrada de The Mat MX y recepción del estudio"
       }
     ],
     "firstClassPrice": 350
@@ -463,7 +463,7 @@
     "firstClassPrice": 250
   },
   {
-    "name": "AgoraLucis",
+    "name": "Agora Lucis",
     "slug": "agoralucis",
     "zone": "Polanco",
     "type": "Yoga / wellness",
@@ -478,19 +478,19 @@
         "url": "/images/studios/agoralucis/cover.jpg",
         "kind": "cover",
         "authorized": true,
-        "alt": "Clase grupal de yoga en el salón luminoso de AgoraLucis"
+        "alt": "Clase grupal de yoga en el salón luminoso de Agora Lucis"
       },
       {
         "url": "/images/studios/agoralucis/class.jpg",
         "kind": "gallery",
         "authorized": true,
-        "alt": "Práctica de equilibrio en AgoraLucis junto a amplios ventanales"
+        "alt": "Práctica de equilibrio en Agora Lucis junto a amplios ventanales"
       },
       {
         "url": "/images/studios/agoralucis/space.jpg",
         "kind": "gallery",
         "authorized": true,
-        "alt": "Área con barra, asientos y vista a un jardín en AgoraLucis"
+        "alt": "Área con barra, asientos y vista a un jardín en Agora Lucis"
       }
     ],
     "firstClassPrice": 335
@@ -628,7 +628,7 @@
     "firstClassPrice": 320
   },
   {
-    "name": "FIRA Wellness Club",
+    "name": "Fira Wellness Club",
     "slug": "fira-wellness-club",
     "zone": "Polanco",
     "type": "Wellness",
@@ -643,19 +643,19 @@
         "url": "/images/studios/fira-wellness/cover.jpg",
         "kind": "cover",
         "authorized": true,
-        "alt": "Salón de FIRA Wellness Club con iluminación rosa y tapetes preparados"
+        "alt": "Salón de Fira Wellness Club con iluminación rosa y tapetes preparados"
       },
       {
         "url": "/images/studios/fira-wellness/room.jpg",
         "kind": "gallery",
         "authorized": true,
-        "alt": "Sala de FIRA Wellness Club con ventanales y vista a los árboles"
+        "alt": "Sala de Fira Wellness Club con ventanales y vista a los árboles"
       },
       {
         "url": "/images/studios/fira-wellness/class.jpg",
         "kind": "gallery",
         "authorized": true,
-        "alt": "Clase grupal en FIRA Wellness Club con iluminación roja"
+        "alt": "Clase grupal en Fira Wellness Club con iluminación roja"
       }
     ],
     "firstClassPrice": 350
@@ -749,7 +749,7 @@
     "firstClassPrice": 333
   },
   {
-    "name": "SoulStudio Barre & Yoga Masaryk",
+    "name": "Soul Studio Barre & Yoga Masaryk",
     "slug": "soulstudio-barre-yoga-masaryk",
     "zone": "Polanco",
     "type": "Yoga / Barre",
@@ -764,19 +764,19 @@
         "url": "/images/studios/soulstudio-masaryk/cover.jpg",
         "kind": "cover",
         "authorized": true,
-        "alt": "Salón de SoulStudio Masaryk preparado con tapetes y accesorios"
+        "alt": "Salón de Soul Studio Masaryk preparado con tapetes y accesorios"
       },
       {
         "url": "/images/studios/soulstudio-masaryk/room.jpg",
         "kind": "gallery",
         "authorized": true,
-        "alt": "Interior de SoulStudio Masaryk con espejos e iluminación cálida"
+        "alt": "Interior de Soul Studio Masaryk con espejos e iluminación cálida"
       }
     ],
     "firstClassPrice": 250
   },
   {
-    "name": "KoKo Yoga Del Valle",
+    "name": "Koko Yoga Del Valle",
     "slug": "koko-yoga-del-valle",
     "zone": "Del Valle",
     "type": "Estudio de yoga",
@@ -789,13 +789,13 @@
         "url": "/images/studios/koko-del-valle/cover.jpg",
         "kind": "cover",
         "authorized": true,
-        "alt": "Salón de KoKo Yoga Del Valle con tapetes, cojines y cuencos"
+        "alt": "Salón de Koko Yoga Del Valle con tapetes, cojines y cuencos"
       },
       {
         "url": "/images/studios/koko-del-valle/class.jpg",
         "kind": "gallery",
         "authorized": true,
-        "alt": "Clase de yoga con cinturones y soportes en KoKo Yoga Del Valle"
+        "alt": "Clase de yoga con cinturones y soportes en Koko Yoga Del Valle"
       }
     ],
     "firstClassPrice": 300
@@ -971,7 +971,7 @@
     "firstClassPrice": 240
   },
   {
-    "name": "YOGA CALIENTE - Hot Yoga Studio Santa Fe",
+    "name": "Yoga Caliente Hot Yoga Studio Santa Fe",
     "slug": "yoga-caliente-hot-yoga-studio-santa-fe",
     "zone": "Santa Fe",
     "type": "Estudio de yoga",
@@ -1126,7 +1126,7 @@
     "locationSourceUrl": "https://maps.app.goo.gl/DYjDdTS49xEYvd2P8"
   },
   {
-    "name": "Apurva Centro de Yoga — Independencia",
+    "name": "Apurva Centro de Yoga Independencia",
     "slug": "apurva-centro-de-yoga",
     "zone": "Independencia",
     "city": "Guadalajara",
@@ -1220,7 +1220,7 @@
     "locationSourceUrl": "https://maps.app.goo.gl/UP2ncng3rPpSSXwS7"
   },
   {
-    "name": "Red Gfu Guadalajara",
+    "name": "Red GFU Guadalajara",
     "slug": "red-gfu-guadalajara",
     "zone": "Americana",
     "city": "Guadalajara",
@@ -1349,7 +1349,7 @@
     "locationSourceUrl": "https://maps.app.goo.gl/xtsXpwpCm2SXJcws6"
   },
   {
-    "name": "Centro Apurva Yoga — Ladrón de Guevara",
+    "name": "Centro Apurva Yoga Ladrón de Guevara",
     "slug": "centro-apurva-yoga",
     "zone": "Ladrón de Guevara",
     "city": "Guadalajara",
