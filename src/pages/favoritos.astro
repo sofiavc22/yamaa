@@ -1,4 +1,5 @@
 ---
+import Logo from '../components/Logo.astro';
 import Base from '../layouts/Base.astro';
 import GoogleSignIn from '../components/GoogleSignIn.astro';
 import StudioCard from '../components/StudioCard.astro';
@@ -12,7 +13,7 @@ import studios from '../data/studios.json';
     <button class="btn primary" id="favorites-login" type="button">Inicia sesión</button>
     <dialog class="signin-sheet" aria-labelledby="sheet-title">
       <button class="sheet-close" type="button" aria-label="Cerrar">×</button>
-      <div class="sheet-wordmark" aria-hidden="true">yamaa</div>
+      <div class="sheet-wordmark" aria-hidden="true"><Logo /></div>
       <h2 id="sheet-title">Inicia sesión o regístrate</h2>
       <form id="favorites-signin-form" class="sheet-form">
         <label class="sr-only" for="sheet-email">Correo electrónico</label>
