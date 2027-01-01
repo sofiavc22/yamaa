@@ -52,3 +52,10 @@ La publicación no debe ampliar el alcance de una petición de solo diagnóstico
 ## Recuperación/rollback
 
 La rama `main` y los PR preservan historial. Si un dato incorrecto llega a producción, corrígelo en un PR específico y vuelve a verificar despliegue y URL pública. Si hay impacto amplio o urgente, considera rollback en Vercel solo con autorización y conocimiento del estado actual de producción. No uses `git reset --hard` para borrar trabajo local ni reescribas historia compartida por comodidad. Para una ficha con sede dudosa, es preferible retirar el dato incorrecto y marcar pendiente que dejar una dirección falsa.
+
+## Metatags y Search Console
+
+- Los títulos y descripciones de las fichas se generan en `src/lib/seo.js` con nombre, zona, estilos y precio. `seoTitle` y `seoDescription` en `studios.json` tienen prioridad.
+- Límites: 60 caracteres en título y 158 en descripción. No se repiten entre páginas.
+- Login, registro, favoritos, confirmación y 404 usan `noindex`. No se bloquean en `robots.txt`, porque Google debe leerlas para respetarlo.
+- Al cambiar de dominio, edita solo `src/lib/site.js`, publica y después envía el sitemap del dominio nuevo.

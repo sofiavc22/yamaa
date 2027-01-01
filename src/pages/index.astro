@@ -19,12 +19,12 @@ const searchLocations=[
 const structuredData={
   '@context':'https://schema.org',
   '@graph':[
-    {'@type':'Organization','@id':`${SITE_URL}/#organization`,name:'Yamaa',url:`${SITE_URL}/`},
+    {'@type':'Organization','@id':`${SITE_URL}/#organization`,name:'Yamaa',url:`${SITE_URL}/`,logo:`${SITE_URL}/apple-touch-icon.png`,description:'Buscador de clases, estudios y retiros de yoga en México.'},
     {'@type':'WebSite','@id':`${SITE_URL}/#website`,name:'Yamaa',url:`${SITE_URL}/`,publisher:{'@id':`${SITE_URL}/#organization`},inLanguage:'es-MX'}
   ]
 };
 ---
-<Base structuredData={structuredData}>
+<Base title="Yamaa: clases, estudios y retiros de yoga en México" description={`Encuentra dónde practicar yoga en CDMX, Guadalajara y Zapopan. Compara ${studios.length} estudios por zona, estilo y precio, y descubre retiros en todo México.`} structuredData={structuredData}>
 <main>
   <section class="shell explore-hero">
     <h1>Encuentra clases de yoga cerca de ti</h1>
@@ -65,7 +65,7 @@ const structuredData={
   </section>}
 
   <section class="shell section retreat-home-feature" data-retreats-content hidden>
-    <div class="section-head"><div><div class="kicker">Guía Yamaa · 2026–2027</div><h2>Un viaje para volver a ti.</h2><p class="section-caption">Retiros de yoga y bienestar por todo México. Fechas, precios, hospedaje y formas de contactar directamente a los organizadores.</p></div></div>
+    <div class="section-head"><div><div class="kicker">Guía Yamaa · 2027</div><h2>Un viaje para volver a ti.</h2><p class="section-caption">Retiros de yoga y bienestar por todo México. Fechas, precios, hospedaje y formas de contactar directamente a los organizadores.</p></div></div>
     <a class="btn primary" href="/guia-retiros-yoga-mexico">Explorar retiros de yoga<Flecha /></a>
   </section>
 
@@ -78,7 +78,7 @@ const structuredData={
 
   <section id="guias" class="shell section guides">
     <h2>Guías de Yamaa</h2>
-    <a class="guide-feature" href="/guia-retiros-yoga-mexico"><h3>Los mejores retiros de yoga en México 2026–2027</h3><p>Escápate unos días para reconectar contigo.</p><span class="btn primary">Explorar retiros<Flecha /></span></a>
+    <a class="guide-feature" href="/guia-retiros-yoga-mexico"><h3>Los mejores retiros de yoga en México 2027</h3><p>Escápate unos días para reconectar contigo.</p><span class="btn primary">Explorar retiros<Flecha /></span></a>
   </section>
 </main>
 </Base>

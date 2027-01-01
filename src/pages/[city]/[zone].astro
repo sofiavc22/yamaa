@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import StudioCard from '../../components/StudioCard.astro';
 import allStudios from '../../data/studios.json';
+import { listOf, pesos, styleName } from '../../lib/seo.js';
 import { SITE_URL } from '../../lib/site.js';
 
 export function getStaticPaths() {
@@ -43,8 +44,9 @@ const modalities = [...modalityCounts.keys()].filter((modality) => modality !== 
 const cityPath = `/${zone.city}`;
 const pagePath = `${cityPath}/${zone.slug}`;
 const pageUrl = `${SITE_URL}${pagePath}`;
-const title = `Yoga en ${zone.name}, ${zone.cityName}: ${studios.length} estudios | Yamaa`;
-const description = `Compara ${studios.length} estudios de yoga en ${zone.name}, ${zone.cityName}. Revisa estilos, ubicación, precios publicados y enlaces oficiales antes de reservar.`;
+const title = `Clases de yoga en ${zone.name}, ${zone.cityName}: ${studios.length} estudios | Yamaa`;
+const prices = studios.map((studio) => studio.firstClassPrice).filter((price) => typeof price === 'number');
+const description = `Compara ${studios.length} estudios de yoga en ${zone.name}, ${zone.cityName}, con ${listOf(modalities.slice(0, 3).map(styleName))}.${prices.length ? ` Primera visita desde ${pesos(Math.min(...prices))}.` : ''} Encuentra el tuyo.`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
