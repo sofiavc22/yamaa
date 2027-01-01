@@ -49,6 +49,7 @@ const planLinks=[
 ].filter(Boolean);
 const pagePath=`/estudios/${studio.slug}`;
 const pageUrl=`${SITE_URL}${pagePath}`;
+const joinUrl=`/registro?next=${encodeURIComponent(pagePath)}`;
 const structuredData={
   '@context':'https://schema.org',
   '@graph':[
@@ -95,10 +96,11 @@ const structuredData={
       <h1>{studio.name}</h1>
       <p>Yoga en {studio.zone}, {city}</p>
       <nav class="ficha-links" aria-label={`Enlaces de ${studio.name}`}>
-        {instagram && <a href={instagram} target="_blank" rel="noopener" data-outbound-kind="instagram"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4v.01"/></svg></span>Instagram</a>}
-        {website && <a href={website} target="_blank" rel="noopener" data-outbound-kind="website"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17c-5-5-5-12 0-17"/></svg></span>Web</a>}
-        <a href={maps} target="_blank" rel="noopener" data-outbound-kind="maps"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.3c0 5-7 10.7-7 10.7S5 15.300 5 10.300a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10.2" r="2.6"/></svg></span>Ubicación</a>
+        {instagram && <a href={joinUrl} data-member-href={instagram} data-outbound-kind="instagram"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4v.01"/></svg></span>Instagram</a>}
+        {website && <a href={joinUrl} data-member-href={website} data-outbound-kind="website"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17c-5-5-5-12 0-17"/></svg></span>Web</a>}
+        <a href={joinUrl} data-member-href={maps} data-outbound-kind="maps"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.3c0 5-7 10.7-7 10.7S5 15.300 5 10.300a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10.2" r="2.6"/></svg></span>Ubicación</a>
       </nav>
+      <p class="member-note" data-guests><a href={joinUrl}>Regístrate gratis</a> para ver la dirección y contactar al estudio.</p>
       <p class="studio-action-message" role="status"></p>
     </header>
 
@@ -117,8 +119,8 @@ const structuredData={
       <h2>Planea tu visita</h2>
       <p>{studio.scheduleSummary || 'Consulta las clases y los lugares disponibles directamente con el estudio.'}</p>
       {studio.beginnerNote && <p>{studio.beginnerNote}</p>}
-      <p id="ubicacion"><a class="ficha-address" href={maps} target="_blank" rel="noopener" data-outbound-kind="maps">{studio.address}</a></p>
-      {planLinks.length>0 && <div class="ficha-actions">{planLinks.map((link)=><a class="btn" href={link.href} target="_blank" rel="noopener" data-outbound-kind={link.kind}>{link.label}</a>)}</div>}
+      <p id="ubicacion" data-members hidden><a class="ficha-address" href={maps} target="_blank" rel="noopener noreferrer" data-outbound-kind="maps">{studio.address}</a></p>
+      {planLinks.length>0 && <div class="ficha-actions">{planLinks.map((link)=><a class="btn" href={joinUrl} data-member-href={link.href} data-outbound-kind={link.kind}>{link.label}</a>)}</div>}
     </section>
 
     <section class="ficha-diary">
@@ -133,11 +135,12 @@ const structuredData={
     </section>}
   </div>
   <aside class="studio-booking-bar" aria-label="Contactar y reservar">
-    <div class="studio-booking-inner"><div class="studio-booking-copy"><strong>{studio.firstClassDonation?'Donativo':firstVisitPrice||'Consulta la tarifa'}</strong><span>Tu primera visita</span></div><a class="btn primary" href={bookingTarget} target={bookingTarget.startsWith('#')?undefined:'_blank'} rel={bookingTarget.startsWith('#')?undefined:'noopener'} data-outbound-kind={studio.bookingUrl?'booking':'contact'}>{bookingLabel}</a></div>
+    <div class="studio-booking-inner"><div class="studio-booking-copy"><strong>{studio.firstClassDonation?'Donativo':firstVisitPrice||'Consulta la tarifa'}</strong><span>Tu primera visita</span></div><a class="btn primary" href={joinUrl} data-member-href={bookingTarget} data-outbound-kind={studio.bookingUrl?'booking':'contact'}>{bookingLabel}</a></div>
     <p class="studio-contact-note">Yamaa no realiza cobros ni procesa reservas. Te conectamos directamente con el estudio.</p>
   </aside>
 </main>
 <script>
+import '../../lib/memberAccess.js';
 const root=document.querySelector<HTMLElement>('.studio-experience');
 const track=document.querySelector<HTMLElement>('.studio-photo-track');
 const photos=track?.querySelectorAll('img');

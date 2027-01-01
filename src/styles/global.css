@@ -220,3 +220,4 @@ body:has(.city-results-page)>.nav{display:none}.results-sticky{position:sticky;t
 @media(min-width:1000px){.nav .logo{height:42px}}
 /* Centra las letras del logo con el botón; la cola de la "y" queda por debajo. */
 .nav .logo{transform:translateY(21%)}
+.member-note{font-size:15px;line-height:1.5;color:var(--muted);margin:18px 0 0}.member-note a{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:4px}.studio-summary .member-note{text-align:center;font-size:15px;margin:18px auto 0}

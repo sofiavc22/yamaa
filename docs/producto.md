@@ -11,7 +11,7 @@
 - **Inicio:** se ocultaron Experiencias, Certificaciones y las tres guías sin artículo propio hasta que tengan contenido. Lo que sigue en este documento sobre esas secciones describe el estado anterior.
 - **Estilos:** los accesos rápidos solo ofrecen estilos con al menos un estudio en la ciudad.
 - **Ficha de estudio (aprobada por la fundadora):** íconos de Instagram, web y ubicación bajo el nombre; frase inicial; “Tipos de yoga que encontrarás en…” con todas las explicaciones visibles; planea tu visita; “Ya practiqué aquí”; otros estudios de la zona. Nombre, línea `Yoga en…`, fotos y barra de contacto no cambian.
-- **Acceso sin cuenta:** dirección, mapa, contacto, horarios y precios son públicos. La cuenta queda para favoritos. Esto sustituye el bloqueo visual descrito más abajo.
+- **Acceso con cuenta (regla de la fundadora):** la dirección y todos los enlaces de estudios y retiros (Instagram, web, mapa, contacto, horarios, precios, organizador) solo se ven o se abren con registro. Nombre, zona, fotos, tipos de yoga y precio son públicos. Es una barrera visual: los datos siguen en el HTML.
 - **Diario:** “Ya practiqué aquí” se guarda en el dispositivo y no pide cuenta. Falta pasarlo a la base de datos.
 - **Textos:** las frases iniciales están en `src/data/studioLeads.js` y las explicaciones de estilos en `src/data/yogaStyles.js`. “Yoga” a secas no se lista como tipo.
 
