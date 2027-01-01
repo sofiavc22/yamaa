@@ -1,6 +1,6 @@
 # Yamaa — base de conocimiento del proyecto
 
-Yamaa es un directorio de estudios y clases de yoga en México. El sitio público es [yamaa.vercel.app](https://yamaa.vercel.app/) y este repositorio contiene su código y el catálogo que se publica. La experiencia actual permite descubrir estudios por ciudad, colonia y estilo, abrir una ficha, consultar información disponible, registrarse, guardar favoritos y salir a los canales oficiales de cada estudio. **Yamaa no cobra ni procesa reservas en el sitio.**
+Yamaa es un directorio de estudios y clases de yoga en México. El sitio público es [www.clasesdeyogamexico.online](https://www.clasesdeyogamexico.online/) y este repositorio contiene su código y el catálogo que se publica. La experiencia actual permite descubrir estudios por ciudad, colonia y estilo, abrir una ficha, consultar información disponible, registrarse, guardar favoritos y salir a los canales oficiales de cada estudio. **Yamaa no cobra ni procesa reservas en el sitio.**
 
 > **Fecha de esta fotografía documental:** 28 de octubre de 2026. El código y los datos pueden cambiar; antes de actuar, comprueba el estado actual de `main` y de producción. Este README describe lo observado en el repositorio, no promete que una integración externa esté configurada o que un dato siga vigente.
 
