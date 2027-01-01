@@ -5,10 +5,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "fotos": "node scripts/optimizar-fotos.mjs"
   },
   "dependencies": {
-    "astro": "latest",
-    "@supabase/supabase-js": "^2.0.0"
+    "@fontsource/aileron": "^6.0.0",
+    "@fontsource/open-sans": "^6.0.2",
+    "@supabase/supabase-js": "^2.0.0",
+    "astro": "latest"
   }
 }

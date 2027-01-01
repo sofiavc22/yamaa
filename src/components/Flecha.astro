@@ -1,0 +1,5 @@
+---
+// Aileron no trae flechas tipográficas; se dibujan para que se vean igual en todos los equipos.
+const {dir='derecha'}=Astro.props;
+---
+<svg class="flecha" viewBox="0 0 24 24" aria-hidden="true">{dir==='fuera'?<path d="M7 17 17 7M8 7h9v9"/>:<path d="M4 12h16m-6-6 6 6-6 6"/>}</svg>

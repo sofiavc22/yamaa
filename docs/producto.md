@@ -2,6 +2,14 @@
 
 **Corte: 28 de octubre de 2026.** Separamos lo pedido por la fundadora, lo implementado y lo que aún requiere decisión o verificación. Esta guía no sustituye una especificación futura.
 
+## Actualización: 31 de diciembre de 2026
+
+- **Paleta aprobada por la fundadora:** verde `#364344`, gris `#6F6D66`, piedra `#A69B8B`, gris claro `#F5F5F7` y blanco. Vive en los tokens de `src/styles/global.css`. Piedra no se usa para texto.
+- **Fuentes aprobadas:** Aileron en títulos y logo; Open Sans en textos, precios y botones. Se sirven desde el propio sitio. Texto mínimo de 14 px.
+- **Retiros:** se muestran hasta su último día, con fecha de Ciudad de México, al compilar y al abrir la página.
+- **Inicio:** se ocultaron Experiencias, Certificaciones y las tres guías sin artículo propio hasta que tengan contenido. Lo que sigue en este documento sobre esas secciones describe el estado anterior.
+- **Estilos:** los accesos rápidos solo ofrecen estilos con al menos un estudio en la ciudad.
+
 ## Propósito y alcance actual
 
 Yamaa ayuda a descubrir y comparar dónde practicar yoga. La experiencia actual cubre CDMX, Guadalajara y Zapopan. Las fichas enlazan a sitios, Instagram, mapas, calendarios o contacto de los estudios; **no** contienen un checkout ni un sistema propio de reservas. La frase en la barra de ficha indica que Yamaa conecta al visitante directamente con el estudio y no procesa cobros ni reservas. Retiros, experiencias y certificaciones aparecen como categorías en inicio, pero por ahora muestran un estado vacío, no un catálogo operativo.

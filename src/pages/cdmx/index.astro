@@ -1,10 +1,15 @@
 ---
+import Flecha from '../../components/Flecha.astro';
 import Base from '../../layouts/Base.astro';
 import StudioCard from '../../components/StudioCard.astro';
 import allStudios from '../../data/studios.json';
+import { stylesWithStudios } from '../../lib/styles.js';
+import { SITE_URL } from '../../lib/site.js';
 const studios=allStudios.filter(studio=>!studio.city||studio.city==='Ciudad de México');
 
 const allStyles=[...new Map(studios.flatMap(studio=>studio.modalities||[]).map(style=>[style.toLocaleLowerCase('es'),style])).values()].sort((a,b)=>a.localeCompare(b,'es'));
+// Solo se ofrecen estilos que tengan al menos un estudio en la ciudad.
+const quickStyles=stylesWithStudios(['Vinyasa','Hatha','Restaurativo','Rocket','Yin','Ashtanga'],studios);
 const zoneOrder = ['Roma Norte', 'Condesa', 'San Miguel Chapultepec', 'Polanco', 'Del Valle', 'Escandón', 'Coyoacán', 'Santa Fe'];
 
 
@@ -19,9 +24,9 @@ const faqs = [
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'CollectionPage', '@id': 'https://www.clasedeyoga.com.mx/cdmx#page', name: 'Clases y estudios de yoga en CDMX: precios y horarios', description: `Compara ${studios.length} estudios de yoga en CDMX por colonia, estilo, horarios y precios publicados.`, url: 'https://www.clasedeyoga.com.mx/cdmx', inLanguage: 'es-MX' },
-    { '@type': 'ItemList', name: 'Estudios de yoga en Ciudad de México', numberOfItems: studios.length, itemListElement: studios.map((studio, index) => ({ '@type': 'ListItem', position: index + 1, name: studio.name, url: `https://www.clasedeyoga.com.mx/estudios/${studio.slug}` })) },
-    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.clasedeyoga.com.mx/' }, { '@type': 'ListItem', position: 2, name: 'Yoga en CDMX', item: 'https://www.clasedeyoga.com.mx/cdmx' }] },
+    { '@type': 'CollectionPage', '@id': `${SITE_URL}/cdmx#page`, name: 'Clases y estudios de yoga en CDMX: precios y horarios', description: `Compara ${studios.length} estudios de yoga en CDMX por colonia, estilo, horarios y precios publicados.`, url: `${SITE_URL}/cdmx`, inLanguage: 'es-MX' },
+    { '@type': 'ItemList', name: 'Estudios de yoga en Ciudad de México', numberOfItems: studios.length, itemListElement: studios.map((studio, index) => ({ '@type': 'ListItem', position: index + 1, name: studio.name, url: `${SITE_URL}/estudios/${studio.slug}` })) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` }, { '@type': 'ListItem', position: 2, name: 'Yoga en CDMX', item: `${SITE_URL}/cdmx` }] },
     { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) }
   ]
 };
@@ -36,7 +41,7 @@ const structuredData = {
         <button type="button" class="results-filter-button" data-open-filters aria-label="Abrir filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span id="results-filter-badge" hidden></span></button>
       </div>
       <nav class="shell results-filter-chips" aria-label="Filtrar por estilo de yoga">
-        {['Todos','Vinyasa','Hatha','Restaurativo','Rocket','Yin','Ashtanga'].map((style,index)=><a class="chip" href={index===0?'/cdmx':`/cdmx?estilo=${encodeURIComponent(style)}`} data-style-filter={index===0?'':style} aria-current={index===0?'true':undefined}>{style}</a>)}
+        {['Todos',...quickStyles].map((style,index)=><a class="chip" href={index===0?'/cdmx':`/cdmx?estilo=${encodeURIComponent(style)}`} data-style-filter={index===0?'':style} aria-current={index===0?'true':undefined}>{style}</a>)}
       </nav>
     </header>
     <section class="shell results-content" aria-labelledby="city-results-title">
@@ -63,7 +68,7 @@ const structuredData = {
       </form>
     </dialog>
 
-    <section class="city-zone-links"><div class="shell"><h2>Explora estudios por zona</h2><p>Compara las opciones y modalidades registradas en cada colonia.</p><div class="zone-pills"><a href="/cdmx/roma-norte">Roma Norte <span>→</span></a><a href="/cdmx/polanco">Polanco <span>→</span></a><a href="/cdmx/del-valle">Del Valle <span>→</span></a></div></div></section>
+    <section class="city-zone-links"><div class="shell"><h2>Explora estudios por zona</h2><p>Compara las opciones y modalidades registradas en cada colonia.</p><div class="zone-pills"><a href="/cdmx/roma-norte">Roma Norte <Flecha /></a><a href="/cdmx/polanco">Polanco <Flecha /></a><a href="/cdmx/del-valle">Del Valle <Flecha /></a></div></div></section>
 
     <section class="city-faq">
       <div class="shell">

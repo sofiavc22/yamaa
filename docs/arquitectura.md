@@ -4,7 +4,7 @@
 
 ## Ejecución
 
-Astro está configurado con `output: 'static'` y `site: 'https://www.clasedeyoga.com.mx'` en `astro.config.mjs`. El build crea HTML estático en `dist/`. No hay un backend propio, API de Yamaa ni base de datos de estudios en este repositorio. El catálogo se importa en tiempo de compilación desde `src/data/studios.json`; para actualizar lo publicado hay que cambiar el archivo y volver a desplegar. La interactividad (filtros, carruseles, favoritos, sesión y bloqueo visual) se ejecuta en el navegador.
+Astro está configurado con `output: 'static'` y `site: SITE_URL` en `astro.config.mjs`. La dirección pública se define solo en `src/lib/site.js`. El build crea HTML estático en `dist/`. No hay un backend propio, API de Yamaa ni base de datos de estudios en este repositorio. El catálogo se importa en tiempo de compilación desde `src/data/studios.json`; para actualizar lo publicado hay que cambiar el archivo y volver a desplegar. La interactividad (filtros, carruseles, favoritos, sesión y bloqueo visual) se ejecuta en el navegador.
 
 ```text
 studios.json ──> Astro build ──> HTML de inicio, ciudades, zonas y 44 fichas
