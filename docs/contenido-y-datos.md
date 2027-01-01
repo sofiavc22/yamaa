@@ -54,9 +54,13 @@ Cada objeto de `images` puede tener `url`, `kind` (`cover`/`gallery`), `alt`, `s
 - **Centro de Kundalini Yoga, Guadalajara**: la dirección disponible corresponde a oficinas operativas; no presentarla como salón confirmado para todas las clases.
 - **Apurva/Centro Apurva**: son nombres similares en Guadalajara y pueden representar sedes/entidades distintas; verificar identidad antes de fusionar.
 - **Lafontaine 78**: varios estudios de Polanco comparten el inmueble; Google Maps mostró códigos postales distintos para fichas de ese mismo número. No homogeneizarlos por suposición.
-- **THE MAT MX**: la dirección de San Luis Potosí 127 coincide con Google Maps y la web oficial; no confundir la ficha con el estudio usado como referencia visual para el calendario.
+- **The Mat MX**: la dirección de San Luis Potosí 127 coincide con Google Maps y la web oficial; no confundir la ficha con el estudio usado como referencia visual para el calendario.
 - **Precios y verificaciones**: algunas tarjetas pueden dar una impresión de precisión sin fuente/fecha individual. No prometer que sean vigentes.
 
 ## Versiones ligeras de las fotos
 
 Después de agregar o cambiar una foto autorizada en `studios.json`, ejecuta `npm run fotos` y sube también `public/optimizadas/`. El script crea versiones WebP de 640 y 1600 px sin modificar la original. Si falta la versión ligera, el sitio usa la original. Las imágenes para redes y datos estructurados siguen usando la original.
+
+## Cómo escribir los nombres de estudios
+
+Mayúscula inicial en cada palabra principal, palabras separadas y sin guiones, aunque el logo del estudio use otra forma: “The Mat MX”, “Agora Lucis”. Solo las siglas van en mayúsculas: MX, GFU. El slug no cambia.

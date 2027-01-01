@@ -218,3 +218,5 @@ body:has(.city-results-page)>.nav{display:none}.results-sticky{position:sticky;t
 @media(prefers-reduced-motion:reduce){.ficha-links span,.style-mosaic a{transition:none}}
 
 @media(min-width:1000px){.nav .logo{height:42px}}
+/* Centra las letras del logo con el botón; la cola de la "y" queda por debajo. */
+.nav .logo{transform:translateY(21%)}
