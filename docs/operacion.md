@@ -58,7 +58,8 @@ La rama `main` y los PR preservan historial. Si un dato incorrecto llega a produ
 - Los títulos y descripciones de las fichas se generan en `src/lib/seo.js` con nombre, zona, estilos y precio. `seoTitle` y `seoDescription` en `studios.json` tienen prioridad.
 - Límites: 60 caracteres en título y 158 en descripción. No se repiten entre páginas.
 - Login, registro, favoritos, confirmación y 404 usan `noindex`. No se bloquean en `robots.txt`, porque Google debe leerlas para respetarlo.
-- Al cambiar de dominio, edita solo `src/lib/site.js`, publica y después envía el sitemap del dominio nuevo.
+- Dominio principal: `www.clasesdeyogamexico.online`. `vercel.json` redirige ahí todo lo que llega a `yamaa.vercel.app`.
+- Al cambiar de dominio, edita `src/lib/site.js` y `vercel.json`, publica y después envía el sitemap del dominio nuevo.
 
 ### Una búsqueda, una página
 
